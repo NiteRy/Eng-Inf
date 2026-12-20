@@ -13,7 +13,7 @@
         <header>
             <div class="eyebrow">Estatística · Engenharia Informática</div>
             <h1>Questionário de revisão</h1>
-            <p class="subtitle">Resolve ao teu ritmo e consulta uma proposta de resolução em cada exercício.</p>
+            <p class="subtitle">Resolve exercícios de Estatística ao teu ritmo e compara o raciocínio com as resoluções disponíveis.</p>
         </header>
         <main class="wrap">
             <section class="toolbar">
@@ -30,18 +30,19 @@
                 <button class="soft" id="random">Aleatório</button>
                 <button class="soft" id="clear">Apagar resposta</button>
             </section>
-            <div class="progress">
+            <div class="progress" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <span id="bar"></span>
             </div>
             <div class="layout">
                 <article class="card">
-                    <div class="meta">
+                    <div class="meta" aria-live="polite">
                         <span id="where"></span>
-                        <span class="tag">Resolução disponível</span>
+                        <span class="tag" id="solutionTag">Resolução disponível</span>
                     </div>
-                    <div id="prompt" class="prompt"></div>
+                    <div id="prompt" class="prompt" tabindex="-1"></div>
                         <label id="answerLabel" class="answer-label" for="answer">A tua resposta</label>
-                        <textarea id="answer" placeholder="Escreve aqui o teu raciocínio…"></textarea>
+                        <textarea id="answer" placeholder="Escreve aqui o teu raciocínio…" aria-describedby="saveHint"></textarea>
+                    <p id="saveHint" class="save-hint">A resposta é guardada automaticamente neste navegador.</p>
                     <div class="actions">
                         <div>
                             <button class="soft" id="prev">← Anterior</button>
@@ -64,12 +65,13 @@
                     <p class="footer">As soluções são propostas de referência. Em perguntas abertas, compara sobretudo o raciocínio.</p>
                 </aside>
             </div>
-            <p class="footer">Enunciados extraídos dos PDFs desta pasta. Confirma fórmulas e símbolos especiais nos originais quando necessário.</p>
+            <p class="footer">Enunciados importados dos oito PDFs da pasta de exercícios. As resoluções são apresentadas quando estão disponíveis nos materiais ou nas tabelas reconstruídas.</p>
         </main>
-        <script src="quiz/app.js"></script>
+        <script src="quiz/data.js"></script>
         <script src="quiz/presentation.js"></script>
+        <script src="quiz/app.js"></script>
         <script>
-            (()=>{const $=id=>document.getElementById(id),ds=$('doc'),es=$('exercise'),ans=$('answer');let d,e;const all=()=>DATA.documents.flatMap(doc=>doc.exercises.map(ex=>({doc,ex}))),key=(doc,ex)=>'estatistica-quiz:'+doc.filename+':'+ex.number;function hasAnswer(doc,ex){const base=key(doc,ex),structured=(doc.filename==='ex-aula2.pdf'&&ex.number===3)||/(?:^|\s)\d?(?:\([a-z]\)|[a-z]\))\s+/.test(ex.prompt);if(!structured&&(localStorage.getItem(base)||'').trim())return true;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith(base+':table:')||k.startsWith(base+':alinea:'))&&(localStorage.getItem(k)||'').trim())return true}return false}function prog(){const total=all().length,done=all().filter(x=>hasAnswer(x.doc,x.ex)).length;$('done').textContent=done;$('total').textContent=total;$('bar').style.width=(100*done/total)+'%'}function show(){d=DATA.documents[+ds.value];e=d.exercises[+es.value];$('where').textContent=d.title+' · Exercício '+e.number;renderQuizText($('prompt'),e.prompt,d.filename,e.number,'prompt',key(d,e));renderQuizText($('solutionText'),e.solution,d.filename,e.number,'solution',key(d,e));$('solution').classList.add('hidden');$('reveal').textContent='Mostrar resolução';ans.value=localStorage.getItem(key(d,e))||'';prog()}function changeDoc(){d=DATA.documents[+ds.value];es.replaceChildren(...d.exercises.map((x,i)=>new Option('Exercício '+x.number,i)));es.value=0;show()}DATA.documents.forEach((x,i)=>ds.add(new Option(x.title+' · '+x.exercises.length+' exercícios',i)));$('total').textContent=all().length;ds.addEventListener('change',changeDoc);es.addEventListener('change',show);ans.addEventListener('input',()=>{const k=key(d,e);if(ans.value.trim())localStorage.setItem(k,ans.value);else localStorage.removeItem(k);prog()});document.addEventListener('quiz:progress',prog);$('reveal').onclick=()=>{$('solution').classList.toggle('hidden');$('reveal').textContent=$('solution').classList.contains('hidden')?'Mostrar resolução':'Ocultar resolução'};$('clear').onclick=()=>{const base=key(d,e);localStorage.removeItem(base);const prefixes=[base+':table:',base+':alinea:'];for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&prefixes.some(prefix=>k.startsWith(prefix)))localStorage.removeItem(k)}show()};$('prev').onclick=()=>{if(+es.value>0)es.value=+es.value-1;else if(+ds.value>0){ds.value=+ds.value-1;changeDoc();es.value=d.exercises.length-1}show()};$('next').onclick=()=>{if(+es.value<d.exercises.length-1)es.value=+es.value+1;else if(+ds.value<DATA.documents.length-1){ds.value=+ds.value+1;changeDoc();return}show()};$('random').onclick=()=>{const x=all()[Math.floor(Math.random()*all().length)];ds.value=DATA.documents.indexOf(x.doc);changeDoc();es.value=x.doc.exercises.indexOf(x.ex);show()};changeDoc()})();
+            (()=>{const $=id=>document.getElementById(id),ds=$('doc'),es=$('exercise'),ans=$('answer');let d,e;const all=()=>DATA.documents.flatMap(doc=>doc.exercises.map(ex=>({doc,ex}))),key=(doc,ex)=>'estatistica-quiz:'+doc.filename+':'+ex.number;function hasAnswer(doc,ex){const base=key(doc,ex),structured=(doc.filename==='ex-aula2.pdf'&&ex.number===3)||/(?:^|\s)\d?(?:\([a-z]\)|[a-z]\))\s+/.test(ex.prompt);if(!structured&&(localStorage.getItem(base)||'').trim())return true;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith(base+':table:')||k.startsWith(base+':alinea:'))&&(localStorage.getItem(k)||'').trim())return true}return false}function prog(){const total=all().length,done=all().filter(x=>hasAnswer(x.doc,x.ex)).length;$('done').textContent=done;$('total').textContent=total;$('bar').style.width=(100*done/total)+'%'}function show(){d=DATA.documents[+ds.value];e=d.exercises[+es.value];$('where').textContent=d.title+' · Exercício '+e.number;renderQuizText($('prompt'),e.prompt,d.filename,e.number,'prompt',key(d,e));$('solutionText').replaceChildren();if(e.solution)renderQuizText($('solutionText'),e.solution,d.filename,e.number,'solution',key(d,e));$('solutionTag').textContent=e.solution?'Resolução disponível':'Sem resolução disponível';$('reveal').disabled=!e.solution;$('solution').classList.add('hidden');$('reveal').textContent='Mostrar resolução';ans.value=localStorage.getItem(key(d,e))||'';prog()}function changeDoc(){d=DATA.documents[+ds.value];es.replaceChildren(...d.exercises.map((x,i)=>new Option('Exercício '+x.number,i)));es.value=0;show()}DATA.documents.forEach((x,i)=>ds.add(new Option(x.title+' · '+x.exercises.length+' exercícios',i)));$('total').textContent=all().length;ds.addEventListener('change',changeDoc);es.addEventListener('change',show);ans.addEventListener('input',()=>{const k=key(d,e);if(ans.value.trim())localStorage.setItem(k,ans.value);else localStorage.removeItem(k);prog()});document.addEventListener('quiz:progress',prog);$('reveal').onclick=()=>{$('solution').classList.toggle('hidden');$('reveal').textContent=$('solution').classList.contains('hidden')?'Mostrar resolução':'Ocultar resolução'};$('clear').onclick=()=>{const base=key(d,e);localStorage.removeItem(base);const prefixes=[base+':table:',base+':alinea:'];for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&prefixes.some(prefix=>k.startsWith(prefix)))localStorage.removeItem(k)}show()};$('prev').onclick=()=>{if(+es.value>0)es.value=+es.value-1;else if(+ds.value>0){ds.value=+ds.value-1;changeDoc();es.value=d.exercises.length-1}show()};$('next').onclick=()=>{if(+es.value<d.exercises.length-1)es.value=+es.value+1;else if(+ds.value<DATA.documents.length-1){ds.value=+ds.value+1;changeDoc();return}show()};$('random').onclick=()=>{const x=all()[Math.floor(Math.random()*all().length)];ds.value=DATA.documents.indexOf(x.doc);changeDoc();es.value=x.doc.exercises.indexOf(x.ex);show()};changeDoc()})();
         </script>
     </body>
 </html>
