@@ -1,0 +1,294 @@
+<!doctype html><html lang='pt-PT'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Quiz — Interfaces e Usabilidade</title>
+<style>
+:root{
+  --navy:#1F3864; --blue:#2E75B6; --bg:#F2F5FA; --panel:#FFFFFF; --text:#1B1F24;
+  --muted:#445065; --border:#C9D2E0; --correct:#1B6B3A; --correct-bg:#E7F3EA;
+  --wrong:#A32020; --wrong-bg:#FBEAEA; --warning:#8A5A00; --warning-bg:#FFF4DC;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 56px}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 8px 24px rgba(31,56,100,.18)}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,2.6vw,2.25rem);line-height:1.15}
+.hero p{margin:0;color:#DCE6F5}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 11px;font-size:.92rem}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-top:18px;box-shadow:0 2px 8px rgba(31,56,100,.06)}
+.panel h2{margin:0 0 8px;font-size:1.2rem;color:var(--navy)}
+.panel ul{margin:8px 0 0 20px;padding:0}
+.panel li{margin:5px 0}
+.scorebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+.scorebox{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.scorebox .label{font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.scorebox .value{font-size:1.55rem;font-weight:800;color:var(--navy);line-height:1.15}
+.bar{height:14px;background:#DCE3EE;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar > div{height:100%;width:0;background:var(--blue);transition:width .25s ease}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid transparent;padding:11px 16px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:#172C4D}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--border)}
+.btn-ghost:hover{background:#EEF3FA}
+.theme{margin-top:28px}
+.theme > h2{font-size:1.45rem;color:var(--navy);margin:0 0 12px;padding:10px 14px;background:#E7EDF8;border-left:8px solid var(--blue);border-radius:8px}
+.item{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 8px rgba(31,56,100,.05)}
+.item > h3{margin:0 0 10px;font-size:1.12rem;color:var(--navy)}
+.item > h3 .qnum{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 9px;margin-right:8px;font-size:.9rem}
+.meta{font-size:.92rem;color:var(--muted);margin:-4px 0 12px}
+.options{display:grid;gap:9px;margin:12px 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--border);border-radius:12px;padding:11px 12px;background:#FCFDFF;cursor:pointer}
+.opt:hover{border-color:var(--blue);background:#F5F9FF}
+.opt input{margin-top:4px;flex:0 0 auto;width:18px;height:18px;accent-color:var(--navy)}
+.opt.right{border-color:var(--correct);background:var(--correct-bg)}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+.opt.disabled{opacity:.75}
+.feedback{margin:10px 0 0;padding:11px 13px;border-radius:12px;border:1.5px solid transparent;font-weight:600}
+.feedback.correct{background:var(--correct-bg);border-color:var(--correct);color:#123d22}
+.feedback.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:#4c1111}
+.feedback.warning{background:var(--warning-bg);border-color:#D9A400;color:#4d3400}
+.sol{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}
+.sol summary{cursor:pointer;font-weight:800;color:var(--navy);padding:6px 0}
+.sol .body{margin-top:8px;padding:12px 14px;background:#F7F9FC;border:1px solid var(--border);border-radius:12px}
+.sol .body h4{margin:0 0 6px;color:var(--navy);font-size:1rem}
+.sol .body p{margin:7px 0}
+.sol .body ul{margin:7px 0 7px 20px;padding:0}
+.sol .body li{margin:4px 0}
+.checklist{list-style:none;margin:8px 0 0;padding:0}
+.checklist li{margin:7px 0;padding-left:28px;position:relative}
+.checklist li::before{content:"☐";position:absolute;left:0;top:-1px;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;table-layout:fixed}
+th,td{border:1px solid var(--border);padding:10px 11px;text-align:left;vertical-align:top;font-size:1rem}
+th{background:#E7EDF8;color:var(--navy)}
+tr.ok td{background:var(--correct-bg)}
+tr.bad td{background:var(--wrong-bg)}
+select{font:inherit;padding:9px 10px;border:1.5px solid var(--border);border-radius:9px;background:#fff;color:var(--text);width:100%;min-width:0;max-width:100%}
+textarea{font:inherit;width:100%;min-height:130px;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text);resize:vertical}
+.small{font-size:.95rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}
+  .item{padding:16px}
+  .hero{padding:20px}
+}
+</style></head><body><div class='wrap'>
+<header class='hero'><h1>Quiz — Interfaces e Usabilidade</h1>
+<p>Baseado no resumo · 29 questões automáticas + 2 questões abertas.</p>
+<div class='badges'><span class='badge'>Escolha múltipla</span><span class='badge'>Verdadeiro/falso</span><span class='badge'>Correspondência</span><span class='badge'>Completamento</span><span class='badge'>Aberta</span></div>
+</header>
+<section class='panel' aria-labelledby='como'>
+<h2 id='como'>Como funciona</h2>
+<ul>
+<li><strong>29 pontos automáticos</strong> (1 por item: escolha múltipla, verdadeiro/falso, completamento ou correspondência).</li>
+<li><strong>2 questões abertas</strong> não contam para a pontuação; usam resposta modelo e checklist de autoavaliação.</li>
+<li>Cada item tem <strong>Verificar</strong> e <strong>Ver solução</strong>. O botão global alterna todas as soluções.</li>
+<li>Podes alterar uma resposta antes de reverificar; a pontuação é recalculada.</li>
+</ul>
+</section>
+<section class='panel' aria-labelledby='score'>
+<h2 id='score'>Pontuação</h2>
+<div class='scorebar'>
+<div class='scorebox'><div class='label'>Pontuação</div><div class='value'><span id='score-correct'>0</span> / <span id='total-auto'>29</span></div></div>
+<div class='scorebox'><div class='label'>Itens confirmados</div><div class='value'><span id='score-confirmed'>0</span> / <span id='total-auto2'>29</span></div></div>
+<div class='scorebox'><div class='label'>Progresso</div><div class='bar'><div id='bar'></div></div></div>
+</div>
+<div class='actions'><button id='toggle-sol' class='btn-ghost' type='button'>Ver/ocultar todas as soluções</button><button id='reset' class='btn-ghost' type='button'>Reiniciar</button></div>
+</section>
+<main id='quiz'>
+<section class='theme'><h2>Tema 1 — Interfaces e Usabilidade</h2>
+<div class="item" id="q1" data-auto="1" data-correct="a" data-expl="Eficácia = precisão e completude com que o objetivo é atingido; eficiência = custo (tempo, esforço) face ao resultado."><div class="question-body"><h3><span class="qnum">1</span>Eficácia e eficiência</h3><div class="meta">Tema 1 — Interfaces e Usabilidade</div><p>A Marta concluiu corretamente a compra, mas precisou de 14 passos e 6 minutos. Que leitura é mais rigorosa?</p><div class="options" role="radiogroup" aria-label="Eficácia e eficiência"><label class="opt"><input type="radio" name="q1" value="a"><span>Foi eficaz (atingiu o objetivo), mas pouco eficiente (custo elevado em tempo e passos).</span></label><label class="opt"><input type="radio" name="q1" value="b"><span>Foi pouco eficaz, porque demorou muito tempo.</span></label><label class="opt"><input type="radio" name="q1" value="c"><span>Foi eficiente, porque chegou ao fim da tarefa.</span></label><label class="opt"><input type="radio" name="q1" value="d"><span>Não se pode avaliar eficácia nem eficiência com uma só pessoa.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q1"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (a).</strong> Eficácia = precisão e completude com que o objetivo é atingido; eficiência = custo (tempo, esforço) face ao resultado.</p></div></details></div></div>
+<div class="item" id="q2" data-auto="1" data-correct="f" data-expl="A usabilidade é contextual: depende de utilizadores, objetivos, ambiente e tarefa específicos."><div class="question-body"><h3><span class="qnum">2</span>Usabilidade é uma propriedade absoluta do produto, independente dos utilizadores, objetivos e contexto.</h3><div class="meta">Tema 1 — Interfaces e Usabilidade · verdadeiro/falso</div><div class="options" role="radiogroup" aria-label="Usabilidade é uma propriedade absoluta do produto, independente dos utilizadores, objetivos e contexto."><label class="opt"><input type="radio" name="q2" value="v"><span>Verdadeiro</span></label><label class="opt"><input type="radio" name="q2" value="f"><span>Falso</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q2"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: Falso.</strong> A usabilidade é contextual: depende de utilizadores, objetivos, ambiente e tarefa específicos.</p></div></details></div></div>
+<div class="item" id="q3" data-auto="1" data-correct="b" data-expl="HCI foca a interação no momento da utilização; UX abrange emoções, perceção e todo o ciclo de vida."><div class="question-body"><h3><span class="qnum">3</span>HCI vs UX</h3><div class="meta">Tema 1 — Interfaces e Usabilidade</div><p>Uma equipa mede como se usa o ecrã de pagamento hoje; outra estuda emoções, jornada e relação com o produto ao longo de meses. Como se classificam?</p><div class="options" role="radiogroup" aria-label="HCI vs UX"><label class="opt"><input type="radio" name="q3" value="a"><span>A primeira é UX e a segunda é HCI.</span></label><label class="opt"><input type="radio" name="q3" value="b"><span>A primeira tem foco HCI (interação no momento de uso); a segunda, foco UX (experiência global e ciclo de vida).</span></label><label class="opt"><input type="radio" name="q3" value="c"><span>Ambas são HCI, pois UX é apenas aspeto visual.</span></label><label class="opt"><input type="radio" name="q3" value="d"><span>Ambas são UX; HCI só se aplica a interfaces de voz.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q3"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> HCI foca a interação no momento da utilização; UX abrange emoções, perceção e todo o ciclo de vida.</p></div></details></div></div>
+<div class="item" id="q4" data-auto="1" data-correct="a" data-expl="O modelo mental do designer não é o do utilizador; a clareza prova-se com utilizadores reais."><div class="question-body"><h3><span class="qnum">4</span>Erro comum de design</h3><div class="meta">Tema 1 — Interfaces e Usabilidade</div><p>Os programadores acham o sistema claro e lançam-no sem o testar com utilizadores. Que erro comum é este?</p><div class="options" role="radiogroup" aria-label="Erro comum de design"><label class="opt"><input type="radio" name="q4" value="a"><span>Assumir que o que é claro para quem desenvolve é intuitivo para o utilizador.</span></label><label class="opt"><input type="radio" name="q4" value="b"><span>Ignorar a resistência inicial à mudança.</span></label><label class="opt"><input type="radio" name="q4" value="c"><span>Cair no sobre-design por excesso de funcionalidades.</span></label><label class="opt"><input type="radio" name="q4" value="d"><span>Assumir um ambiente de utilização único.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q4"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (a).</strong> O modelo mental do designer não é o do utilizador; a clareza prova-se com utilizadores reais.</p></div></details></div></div>
+<div class="item" id="q5" data-auto="1" data-correct="c" data-expl="Sem botão Cancelar o utilizador fica preso e pode ser forçado a fazer o que não quer (severidade 4 no exemplo das aulas)."><div class="question-body"><h3><span class="qnum">5</span>Heurística violada</h3><div class="meta">Tema 1 — Interfaces e Usabilidade</div><p>Um diálogo diz «Já existe um ficheiro com o mesmo nome. Quer escrever por cima?» e só tem o botão OK. Que heurística é violada?</p><div class="options" role="radiogroup" aria-label="Heurística violada"><label class="opt"><input type="radio" name="q5" value="a"><span>Consistência e padrões.</span></label><label class="opt"><input type="radio" name="q5" value="b"><span>Design estético e minimalista.</span></label><label class="opt"><input type="radio" name="q5" value="c"><span>Controlo e liberdade do utilizador (falta uma saída/cancelar).</span></label><label class="opt"><input type="radio" name="q5" value="d"><span>Visibilidade do estado do sistema.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q5"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (c).</strong> Sem botão Cancelar o utilizador fica preso e pode ser forçado a fazer o que não quer (severidade 4 no exemplo das aulas).</p></div></details></div></div>
+<div class="item" id="q6" data-match="1"><div class="question-body"><h3><span class="qnum">6</span>Heurísticas e exemplos</h3><div class="meta">Tema 1 — Interfaces e Usabilidade · correspondência</div><table><thead><tr><th style="width:42%">Conceito</th><th style="width:58%">Ligação</th></tr></thead><tbody><tr><td>Reconhecimento em vez de recordação</td><td><select data-correct="B" aria-label="Ligação para Reconhecimento em vez de recordação"><option value="">Seleciona…</option><option value="A">Atalhos de teclado e favoritos para quem já domina o sistema.</option><option value="B">Histórico e recentes visíveis, em vez de pedir para lembrar um código.</option><option value="C">Diálogos só com a informação necessária.</option><option value="D">«Carrinho» e «Enviar» em vez de códigos internos.</option></select></td></tr><tr><td>Flexibilidade e eficiência de uso</td><td><select data-correct="A" aria-label="Ligação para Flexibilidade e eficiência de uso"><option value="">Seleciona…</option><option value="A">Atalhos de teclado e favoritos para quem já domina o sistema.</option><option value="B">Histórico e recentes visíveis, em vez de pedir para lembrar um código.</option><option value="C">Diálogos só com a informação necessária.</option><option value="D">«Carrinho» e «Enviar» em vez de códigos internos.</option></select></td></tr><tr><td>Design estético e minimalista</td><td><select data-correct="C" aria-label="Ligação para Design estético e minimalista"><option value="">Seleciona…</option><option value="A">Atalhos de teclado e favoritos para quem já domina o sistema.</option><option value="B">Histórico e recentes visíveis, em vez de pedir para lembrar um código.</option><option value="C">Diálogos só com a informação necessária.</option><option value="D">«Carrinho» e «Enviar» em vez de códigos internos.</option></select></td></tr><tr><td>Correspondência sistema–mundo real</td><td><select data-correct="D" aria-label="Ligação para Correspondência sistema–mundo real"><option value="">Seleciona…</option><option value="A">Atalhos de teclado e favoritos para quem já domina o sistema.</option><option value="B">Histórico e recentes visíveis, em vez de pedir para lembrar um código.</option><option value="C">Diálogos só com a informação necessária.</option><option value="D">«Carrinho» e «Enviar» em vez de códigos internos.</option></select></td></tr></tbody></table><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q6"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p>Reconhecimento → B; Flexibilidade → A; Estética minimalista → C; Correspondência com o mundo real → D.</p></div></details></div></div>
+<div class="item" id="q7" data-auto="1" data-correct="c" data-expl="A escala é 0 (sem consenso), 1 estético, 2 menor, 3 importante, 4 catástrofe. Impedir uma tarefa essencial é 4."><div class="question-body"><h3><span class="qnum">7</span>Grau de severidade</h3><div class="meta">Tema 1 — Interfaces e Usabilidade</div><p>Numa avaliação heurística, o utilizador não consegue concluir o pagamento e não há alternativa. Que severidade (0–4) se atribui?</p><div class="options" role="radiogroup" aria-label="Grau de severidade"><label class="opt"><input type="radio" name="q7" value="a"><span>1 — problema apenas estético.</span></label><label class="opt"><input type="radio" name="q7" value="b"><span>3 — problema importante, mas pode esperar pelo lançamento.</span></label><label class="opt"><input type="radio" name="q7" value="c"><span>4 — catástrofe de usabilidade: é imperativo corrigir antes de lançar o produto.</span></label><label class="opt"><input type="radio" name="q7" value="d"><span>2 — problema menor, prioridade baixa.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q7"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (c).</strong> A escala é 0 (sem consenso), 1 estético, 2 menor, 3 importante, 4 catástrofe. Impedir uma tarefa essencial é 4.</p></div></details></div></div>
+</section>
+<section class='theme'><h2>Tema 2 — Análise de Utilizadores e Tarefas (AUT)</h2>
+<div class="item" id="q8" data-auto="1" data-correct="d" data-expl="«Fácil de usar» é uma intenção; uma métrica com valor-alvo pode ser validada num teste. As outras duas são requisitos funcionais."><div class="question-body"><h3><span class="qnum">8</span>Requisito de usabilidade testável</h3><div class="meta">Tema 2 — Análise de Utilizadores e Tarefas (AUT)</div><p>Qual destes é um requisito de usabilidade bem formulado (específico, mensurável, testável)?</p><div class="options" role="radiogroup" aria-label="Requisito de usabilidade testável"><label class="opt"><input type="radio" name="q8" value="a"><span>O sistema deve enviar um e-mail de confirmação.</span></label><label class="opt"><input type="radio" name="q8" value="b"><span>A aplicação deve ser fácil de usar.</span></label><label class="opt"><input type="radio" name="q8" value="c"><span>O sistema deve permitir cancelar uma marcação.</span></label><label class="opt"><input type="radio" name="q8" value="d"><span>90% dos utilizadores novos completam a marcação sem assistência.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q8"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (d).</strong> «Fácil de usar» é uma intenção; uma métrica com valor-alvo pode ser validada num teste. As outras duas são requisitos funcionais.</p></div></details></div></div>
+<div class="item" id="q9" data-auto="1" data-correct="b" data-expl="A AUT caracteriza quem usa, que tarefas faz e em que contexto, antes de desenhar."><div class="question-body"><h3><span class="qnum">9</span>AUT: utilizadores, tarefas e contexto</h3><div class="meta">Tema 2 — Análise de Utilizadores e Tarefas (AUT)</div><p>Uma equipa observa enfermeiros a consultar registos em turnos movimentados. Que informação é mais própria da AUT?</p><div class="options" role="radiogroup" aria-label="AUT: utilizadores, tarefas e contexto"><label class="opt"><input type="radio" name="q9" value="a"><span>A paleta de cores da identidade visual.</span></label><label class="opt"><input type="radio" name="q9" value="b"><span>As interrupções, o ruído e o tempo disponível durante o turno.</span></label><label class="opt"><input type="radio" name="q9" value="c"><span>O esquema da base de dados dos registos.</span></label><label class="opt"><input type="radio" name="q9" value="d"><span>A cardinalidade das relações do modelo conceptual.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q9"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> A AUT caracteriza quem usa, que tarefas faz e em que contexto, antes de desenhar.</p></div></details></div></div>
+<div class="item" id="q10" data-match="1"><div class="question-body"><h3><span class="qnum">10</span>Tipos de utilizadores</h3><div class="meta">Tema 2 — Análise de Utilizadores e Tarefas (AUT) · correspondência</div><table><thead><tr><th style="width:42%">Conceito</th><th style="width:58%">Ligação</th></tr></thead><tbody><tr><td>Pede ajuda e só quer saber os passos para realizar a tarefa</td><td><select data-correct="A" aria-label="Ligação para Pede ajuda e só quer saber os passos para realizar a tarefa"><option value="">Seleciona…</option><option value="A">Principiante</option><option value="B">Executante competente</option><option value="C">Perito</option></select></td></tr><tr><td>Foca-se em concluir tarefas e começa a formar um modelo mental da interface</td><td><select data-correct="B" aria-label="Ligação para Foca-se em concluir tarefas e começa a formar um modelo mental da interface"><option value="">Seleciona…</option><option value="A">Principiante</option><option value="B">Executante competente</option><option value="C">Perito</option></select></td></tr><tr><td>Prevê e diagnostica o comportamento do sistema e cria o seu próprio modo de trabalhar</td><td><select data-correct="C" aria-label="Ligação para Prevê e diagnostica o comportamento do sistema e cria o seu próprio modo de trabalhar"><option value="">Seleciona…</option><option value="A">Principiante</option><option value="B">Executante competente</option><option value="C">Perito</option></select></td></tr></tbody></table><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q10"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p>Principiante → A; Executante competente → B; Perito → C.</p></div></details></div></div>
+<div class="item" id="q11" data-auto="1" data-correct="f" data-expl="A maioria dos utilizadores típicos fica em principiante/executante; projeta-se para a tarefa comum e oferece-se profundidade opcional."><div class="question-body"><h3><span class="qnum">11</span>O design deve ser feito sobretudo para peritos, porque são eles que mais exploram o sistema.</h3><div class="meta">Tema 2 — Análise de Utilizadores e Tarefas (AUT) · verdadeiro/falso</div><div class="options" role="radiogroup" aria-label="O design deve ser feito sobretudo para peritos, porque são eles que mais exploram o sistema."><label class="opt"><input type="radio" name="q11" value="v"><span>Verdadeiro</span></label><label class="opt"><input type="radio" name="q11" value="f"><span>Falso</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q11"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: Falso.</strong> A maioria dos utilizadores típicos fica em principiante/executante; projeta-se para a tarefa comum e oferece-se profundidade opcional.</p></div></details></div></div>
+</section>
+<section class='theme'><h2>Tema 3 — Conceptualização da Interação</h2>
+<div class="item" id="q12" data-auto="1" data-correct="d" data-expl="O modelo mental constrói-se pelo utilizador; a arquitetura é implementação; cenários descrevem contexto e objetivos."><div class="question-body"><h3><span class="qnum">12</span>Modelo conceptual</h3><div class="meta">Tema 3 — Conceptualização da Interação</div><p>Antes de desenhar ecrãs, uma equipa define objetos (fotografia, evento), atributos e ações do sistema de fotografias. O que está a produzir?</p><div class="options" role="radiogroup" aria-label="Modelo conceptual"><label class="opt"><input type="radio" name="q12" value="a"><span>O modelo mental dos utilizadores.</span></label><label class="opt"><input type="radio" name="q12" value="b"><span>Os cenários de atividade e casos de uso.</span></label><label class="opt"><input type="radio" name="q12" value="c"><span>A arquitetura técnica do sistema.</span></label><label class="opt"><input type="radio" name="q12" value="d"><span>O modelo conceptual: base abstrata, independente da interface e da tecnologia.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q12"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (d).</strong> O modelo mental constrói-se pelo utilizador; a arquitetura é implementação; cenários descrevem contexto e objetivos.</p></div></details></div></div>
+<div class="item" id="q13" data-auto="1" data-correct="f" data-expl="Interpretação demasiado literal é um problema típico; avaliam-se estrutura, partes relevantes e o risco de expectativas falsas."><div class="question-body"><h3><span class="qnum">13</span>Uma metáfora deve ser interpretada literalmente para ser útil.</h3><div class="meta">Tema 3 — Conceptualização da Interação · verdadeiro/falso</div><div class="options" role="radiogroup" aria-label="Uma metáfora deve ser interpretada literalmente para ser útil."><label class="opt"><input type="radio" name="q13" value="v"><span>Verdadeiro</span></label><label class="opt"><input type="radio" name="q13" value="f"><span>Falso</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q13"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: Falso.</strong> Interpretação demasiado literal é um problema típico; avaliam-se estrutura, partes relevantes e o risco de expectativas falsas.</p></div></details></div></div>
+<div class="item" id="q14" data-auto="1" data-correct="d" data-expl="Cada lado pode associar-se a vários do outro: muitos-para-muitos."><div class="question-body"><h3><span class="qnum">14</span>Tipo de relação</h3><div class="meta">Tema 3 — Conceptualização da Interação</div><p>Uma fotografia pode ter várias pessoas e uma pessoa pode aparecer em várias fotografias. Que relação é esta?</p><div class="options" role="radiogroup" aria-label="Tipo de relação"><label class="opt"><input type="radio" name="q14" value="a"><span>Um-para-um.</span></label><label class="opt"><input type="radio" name="q14" value="b"><span>Um-para-muitos.</span></label><label class="opt"><input type="radio" name="q14" value="c"><span>Hierárquica (classe–subclasse).</span></label><label class="opt"><input type="radio" name="q14" value="d"><span>Muitos-para-muitos.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q14"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (d).</strong> Cada lado pode associar-se a vários do outro: muitos-para-muitos.</p></div></details></div></div>
+</section>
+<section class='theme'><h2>Tema 4 — Prototipagem</h2>
+<div class="item" id="q15" data-auto="1" data-correct="b" data-expl="Para perguntas estruturais, baixa fidelidade é mais rápida e barata; alta fidelidade acrescenta custo e ruído."><div class="question-body"><h3><span class="qnum">15</span>Escolher a representação</h3><div class="meta">Tema 4 — Prototipagem</div><p>A equipa quer comparar hierarquia e posição dos elementos antes de decidir cores e tipografia. Que artefacto serve melhor?</p><div class="options" role="radiogroup" aria-label="Escolher a representação"><label class="opt"><input type="radio" name="q15" value="a"><span>Um design system completo.</span></label><label class="opt"><input type="radio" name="q15" value="b"><span>Um wireframe de baixa fidelidade.</span></label><label class="opt"><input type="radio" name="q15" value="c"><span>Um protótipo interativo de alta fidelidade.</span></label><label class="opt"><input type="radio" name="q15" value="d"><span>Um mockup com identidade visual final.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q15"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> Para perguntas estruturais, baixa fidelidade é mais rápida e barata; alta fidelidade acrescenta custo e ruído.</p></div></details></div></div>
+<div class="item" id="q16" data-auto="1" data-correct="f" data-expl="O mockup é estático e valida a estética; para testar fluxos usa-se um protótipo."><div class="question-body"><h3><span class="qnum">16</span>Um mockup é interativo e permite testar o fluxo de compra como um produto real.</h3><div class="meta">Tema 4 — Prototipagem · verdadeiro/falso</div><div class="options" role="radiogroup" aria-label="Um mockup é interativo e permite testar o fluxo de compra como um produto real."><label class="opt"><input type="radio" name="q16" value="v"><span>Verdadeiro</span></label><label class="opt"><input type="radio" name="q16" value="f"><span>Falso</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q16"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: Falso.</strong> O mockup é estático e valida a estética; para testar fluxos usa-se um protótipo.</p></div></details></div></div>
+<div class="item" id="q17" data-match="1"><div class="question-body"><h3><span class="qnum">17</span>Camadas de um design system</h3><div class="meta">Tema 4 — Prototipagem · correspondência</div><table><thead><tr><th style="width:42%">Conceito</th><th style="width:58%">Ligação</th></tr></thead><tbody><tr><td>Fundamentos</td><td><select data-correct="A" aria-label="Ligação para Fundamentos"><option value="">Seleciona…</option><option value="A">Cores, tipografia, espaçamento e ícones.</option><option value="B">Botões, formulários e campos, com os seus estados.</option><option value="C">Fluxos comuns e templates de página.</option><option value="D">Quando usar cada componente; boas e más práticas.</option></select></td></tr><tr><td>Componentes</td><td><select data-correct="B" aria-label="Ligação para Componentes"><option value="">Seleciona…</option><option value="A">Cores, tipografia, espaçamento e ícones.</option><option value="B">Botões, formulários e campos, com os seus estados.</option><option value="C">Fluxos comuns e templates de página.</option><option value="D">Quando usar cada componente; boas e más práticas.</option></select></td></tr><tr><td>Padrões</td><td><select data-correct="C" aria-label="Ligação para Padrões"><option value="">Seleciona…</option><option value="A">Cores, tipografia, espaçamento e ícones.</option><option value="B">Botões, formulários e campos, com os seus estados.</option><option value="C">Fluxos comuns e templates de página.</option><option value="D">Quando usar cada componente; boas e más práticas.</option></select></td></tr><tr><td>Guidelines</td><td><select data-correct="D" aria-label="Ligação para Guidelines"><option value="">Seleciona…</option><option value="A">Cores, tipografia, espaçamento e ícones.</option><option value="B">Botões, formulários e campos, com os seus estados.</option><option value="C">Fluxos comuns e templates de página.</option><option value="D">Quando usar cada componente; boas e más práticas.</option></select></td></tr></tbody></table><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q17"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p>Fundamentos → A; Componentes → B; Padrões → C; Guidelines → D.</p></div></details></div></div>
+<div class="item" id="q18" data-auto="1" data-correct="a" data-expl="O design paralelo é síntese, não votação simples."><div class="question-body"><h3><span class="qnum">18</span>Design paralelo</h3><div class="meta">Tema 4 — Prototipagem</div><p>Três designers criam soluções independentes para os mesmos requisitos. Qual é o passo seguinte?</p><div class="options" role="radiogroup" aria-label="Design paralelo"><label class="opt"><input type="radio" name="q18" value="a"><span>Apresentam ao grupo e cada um aproveita as melhores ideias dos outros para melhorar a sua solução.</span></label><label class="opt"><input type="radio" name="q18" value="b"><span>Escolhe-se a do designer mais experiente.</span></label><label class="opt"><input type="radio" name="q18" value="c"><span>Votam e adota-se a solução mais votada tal como está.</span></label><label class="opt"><input type="radio" name="q18" value="d"><span>Fundem-se as três sem as apresentar.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q18"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (a).</strong> O design paralelo é síntese, não votação simples.</p></div></details></div></div>
+</section>
+<section class='theme'><h2>Tema 5 — Desenho de ecrãs</h2>
+<div class="item" id="q19" data-auto="1" data-correct="b" data-expl="Números e valores a comparar alinham-se à direita; texto longo à direita dificulta a leitura."><div class="question-body"><h3><span class="qnum">19</span>Alinhamento para comparar valores</h3><div class="meta">Tema 5 — Desenho de ecrãs</div><p>Uma tabela mostra preços e quantidades com números de comprimentos diferentes. Que alinhamento facilita a comparação?</p><div class="options" role="radiogroup" aria-label="Alinhamento para comparar valores"><label class="opt"><input type="radio" name="q19" value="a"><span>Justificado.</span></label><label class="opt"><input type="radio" name="q19" value="b"><span>À direita, para manter as casas de menor ordem alinhadas.</span></label><label class="opt"><input type="radio" name="q19" value="c"><span>À esquerda, como o texto corrido.</span></label><label class="opt"><input type="radio" name="q19" value="d"><span>Centrado, para ficar simétrico.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q19"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> Números e valores a comparar alinham-se à direita; texto longo à direita dificulta a leitura.</p></div></details></div></div>
+<div class="item" id="q20" data-auto="1" data-correct="f" data-expl="O contraste é alto, mas a saturação excessiva causa vibração e fadiga."><div class="question-body"><h3><span class="qnum">20</span>Cores complementares muito saturadas produzem sempre um contraste harmonioso.</h3><div class="meta">Tema 5 — Desenho de ecrãs · verdadeiro/falso</div><div class="options" role="radiogroup" aria-label="Cores complementares muito saturadas produzem sempre um contraste harmonioso."><label class="opt"><input type="radio" name="q20" value="v"><span>Verdadeiro</span></label><label class="opt"><input type="radio" name="q20" value="f"><span>Falso</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q20"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: Falso.</strong> O contraste é alto, mas a saturação excessiva causa vibração e fadiga.</p></div></details></div></div>
+<div class="item" id="q21" data-auto="1" data-correct="b" data-expl="A informação não deve depender só da cor (protanopia/deuteranopia confundem vermelho/verde); a simulação não substitui testes reais."><div class="question-body"><h3><span class="qnum">21</span>Cor como único sinal</h3><div class="meta">Tema 5 — Desenho de ecrãs</div><p>Um formulário indica «válido» em verde e «erro» em vermelho, sem mais nada. Qual é a melhor correção?</p><div class="options" role="radiogroup" aria-label="Cor como único sinal"><label class="opt"><input type="radio" name="q21" value="a"><span>Confiar numa simulação de daltonismo.</span></label><label class="opt"><input type="radio" name="q21" value="b"><span>Acrescentar texto, ícone ou padrão, além da cor.</span></label><label class="opt"><input type="radio" name="q21" value="c"><span>Aumentar a saturação do verde e do vermelho.</span></label><label class="opt"><input type="radio" name="q21" value="d"><span>Trocar para azul e amarelo e manter só a cor.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q21"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> A informação não deve depender só da cor (protanopia/deuteranopia confundem vermelho/verde); a simulação não substitui testes reais.</p></div></details></div></div>
+<div class="item" id="q22" data-auto="1" data-correct="d" data-expl="Boa mensagem: diz o que aconteceu, é afirmativa/construtiva, usa a linguagem do utilizador e propõe a solução."><div class="question-body"><h3><span class="qnum">22</span>Mensagem de erro</h3><div class="meta">Tema 5 — Desenho de ecrãs</div><p>Qual é a melhor mensagem para um e-mail mal escrito?</p><div class="options" role="radiogroup" aria-label="Mensagem de erro"><label class="opt"><input type="radio" name="q22" value="a"><span>«Erro 0x80070057.»</span></label><label class="opt"><input type="radio" name="q22" value="b"><span>«Não é permitido o campo e-mail em branco.»</span></label><label class="opt"><input type="radio" name="q22" value="c"><span>«Erro de validade.»</span></label><label class="opt"><input type="radio" name="q22" value="d"><span>«O e-mail tem formato inválido. Use nome@dominio.pt.»</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q22"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (d).</strong> Boa mensagem: diz o que aconteceu, é afirmativa/construtiva, usa a linguagem do utilizador e propõe a solução.</p></div></details></div></div>
+</section>
+<section class='theme'><h2>Tema 6 — Avaliação</h2>
+<div class="item" id="q23" data-auto="1" data-correct="b" data-expl="Só os testes com utilizadores dão evidência empírica do comportamento; heurística e KLM são analíticos."><div class="question-body"><h3><span class="qnum">23</span>Escolher o método</h3><div class="meta">Tema 6 — Avaliação</div><p>É preciso ver onde utilizadores representativos hesitam numa tarefa e recolher evidência do seu comportamento. Que método responde melhor?</p><div class="options" role="radiogroup" aria-label="Escolher o método"><label class="opt"><input type="radio" name="q23" value="a"><span>Avaliação heurística por especialistas.</span></label><label class="opt"><input type="radio" name="q23" value="b"><span>Teste de usabilidade com participantes representativos.</span></label><label class="opt"><input type="radio" name="q23" value="c"><span>Análise KLM da sequência de ações.</span></label><label class="opt"><input type="radio" name="q23" value="d"><span>Revisão de conformidade com WCAG.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q23"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> Só os testes com utilizadores dão evidência empírica do comportamento; heurística e KLM são analíticos.</p></div></details></div></div>
+<div class="item" id="q24" data-auto="1" data-correct="f" data-expl="Um avaliador encontra ≈35%; 3–5 avaliadores chegam a ≈65–75% (valores de referência, não garantia), com mais custo e ganhos não lineares."><div class="question-body"><h3><span class="qnum">24</span>Um único avaliador heurístico encontra a maior parte dos problemas, pelo que 3–5 avaliadores são desnecessários.</h3><div class="meta">Tema 6 — Avaliação · verdadeiro/falso</div><div class="options" role="radiogroup" aria-label="Um único avaliador heurístico encontra a maior parte dos problemas, pelo que 3–5 avaliadores são desnecessários."><label class="opt"><input type="radio" name="q24" value="v"><span>Verdadeiro</span></label><label class="opt"><input type="radio" name="q24" value="f"><span>Falso</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q24"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: Falso.</strong> Um avaliador encontra ≈35%; 3–5 avaliadores chegam a ≈65–75% (valores de referência, não garantia), com mais custo e ganhos não lineares.</p></div></details></div></div>
+<div class="item" id="q25" data-auto="1" data-correct="b" data-expl="0,40 + 1,35 + 0,28 = 2,03 s. (2,85 s é a via do rato com menu; 5,50 s é a seleção da frase com o rato.) O KLM assume utilizadores peritos."><div class="question-body"><h3><span class="qnum">25</span>KLM: calcular um tempo</h3><div class="meta">Tema 6 — Avaliação</div><p>Apagar texto selecionado com a tecla Delete: passar a mão para o teclado (H = 0,40 s), preparação mental (M = 1,35 s) e premir a tecla (K = 0,28 s, datilógrafo médio). Qual o total?</p><div class="options" role="radiogroup" aria-label="KLM: calcular um tempo"><label class="opt"><input type="radio" name="q25" value="a"><span>5,50 s</span></label><label class="opt"><input type="radio" name="q25" value="b"><span>2,03 s</span></label><label class="opt"><input type="radio" name="q25" value="c"><span>1,75 s</span></label><label class="opt"><input type="radio" name="q25" value="d"><span>2,85 s</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q25"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> 0,40 + 1,35 + 0,28 = 2,03 s. (2,85 s é a via do rato com menu; 5,50 s é a seleção da frase com o rato.) O KLM assume utilizadores peritos.</p></div></details></div></div>
+<div class="item" id="q26" data-match="1"><div class="question-body"><h3><span class="qnum">26</span>Abordagens de avaliação</h3><div class="meta">Tema 6 — Avaliação · correspondência</div><table><thead><tr><th style="width:42%">Conceito</th><th style="width:58%">Ligação</th></tr></thead><tbody><tr><td>Avaliação heurística</td><td><select data-correct="B" aria-label="Ligação para Avaliação heurística"><option value="">Seleciona…</option><option value="A">Testam tarefas com utilizadores reais/potenciais.</option><option value="B">Peritos examinam a interface à luz de heurísticas.</option><option value="C">Modelos estimam tempo/desempenho de utilizadores peritos.</option></select></td></tr><tr><td>GOMS/KLM</td><td><select data-correct="C" aria-label="Ligação para GOMS/KLM"><option value="">Seleciona…</option><option value="A">Testam tarefas com utilizadores reais/potenciais.</option><option value="B">Peritos examinam a interface à luz de heurísticas.</option><option value="C">Modelos estimam tempo/desempenho de utilizadores peritos.</option></select></td></tr><tr><td>Testes com utilizadores</td><td><select data-correct="A" aria-label="Ligação para Testes com utilizadores"><option value="">Seleciona…</option><option value="A">Testam tarefas com utilizadores reais/potenciais.</option><option value="B">Peritos examinam a interface à luz de heurísticas.</option><option value="C">Modelos estimam tempo/desempenho de utilizadores peritos.</option></select></td></tr></tbody></table><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q26"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p>Heurística → B; GOMS/KLM → C; Testes com utilizadores → A.</p></div></details></div></div>
+<div class="item" id="q27" data-open="1"><div class="question-body"><h3><span class="qnum">27</span>Limitações da avaliação heurística</h3><div class="meta">Tema 6 — Avaliação · aberta (não conta para a pontuação)</div><p>Uma equipa avaliou um protótipo só com especialistas. Explica duas limitações e propõe como complementar a evidência antes do lançamento.</p><textarea aria-label="Resposta"></textarea><details class="sol" id="sol-q27"><summary>Ver solução</summary><div class="body"><h4>Resposta modelo</h4><p>O perito não é o utilizador típico; um avaliador isolado encontra só parte dos problemas (≈35%) e avaliadores diferentes encontram problemas diferentes. Complementar com 3–5 avaliadores, testes com utilizadores e/ou modelos preditivos.</p><ul class="checklist"><li>Menciona que o perito não é o utilizador típico.</li><li>Menciona a cobertura limitada de um só avaliador.</li><li>Propõe uma forma de compensação.</li></ul></div></details></div></div>
+</section>
+<section class='theme'><h2>Tema 7 — Fatores Humanos</h2>
+<div class="item" id="q28" data-auto="1" data-correct="c" data-expl="O sistema visual tem poucos cones azuis; a interpretação do brilho é ainda subjetiva."><div class="question-body"><h3><span class="qnum">28</span>Cor e texto</h3><div class="meta">Tema 7 — Fatores Humanos</div><p>Porque se recomenda evitar texto azul em ecrãs?</p><div class="options" role="radiogroup" aria-label="Cor e texto"><label class="opt"><input type="radio" name="q28" value="a"><span>O azul é sempre percebido como mais brilhante.</span></label><label class="opt"><input type="radio" name="q28" value="b"><span>O olho humano não distingue azul de verde.</span></label><label class="opt"><input type="radio" name="q28" value="c"><span>Há poucos cones sensíveis ao azul, logo a sensibilidade a esta cor é menor.</span></label><label class="opt"><input type="radio" name="q28" value="d"><span>O azul só se vê bem em fundos claros.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q28"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (c).</strong> O sistema visual tem poucos cones azuis; a interpretação do brilho é ainda subjetiva.</p></div></details></div></div>
+<div class="item" id="q29" data-auto="1" data-correct="d" data-expl="A memória de curta duração tem ≈7±2 itens e é volátil, sobretudo com distrações."><div class="question-body"><h3><span class="qnum">29</span>Memória de curta duração</h3><div class="meta">Tema 7 — Fatores Humanos</div><p>Um formulário obriga a lembrar um código de 12 dígitos do passo anterior. Qual é a melhor decisão de desenho?</p><div class="options" role="radiogroup" aria-label="Memória de curta duração"><label class="opt"><input type="radio" name="q29" value="a"><span>Aumentar o tempo de sessão.</span></label><label class="opt"><input type="radio" name="q29" value="b"><span>Esconder o código por segurança.</span></label><label class="opt"><input type="radio" name="q29" value="c"><span>Pedir que o utilizador o decore antes de avançar.</span></label><label class="opt"><input type="radio" name="q29" value="d"><span>Mostrar o código no ecrã (reconhecimento em vez de recordação).</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q29"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (d).</strong> A memória de curta duração tem ≈7±2 itens e é volátil, sobretudo com distrações.</p></div></details></div></div>
+<div class="item" id="q30" data-auto="1" data-correct="b" data-expl="Agrupar (chunking) respeita a capacidade limitada da memória de curta duração."><div class="question-body"><h3><span class="qnum">30</span>Agrupar para reter</h3><div class="meta">Tema 7 — Fatores Humanos</div><p>Porque é mais fácil reter «25-12-2025» do que «25122025»?</p><div class="options" role="radiogroup" aria-label="Agrupar para reter"><label class="opt"><input type="radio" name="q30" value="a"><span>Porque a memória de longa duração é limitada.</span></label><label class="opt"><input type="radio" name="q30" value="b"><span>Agrupa a informação em unidades com significado, reduzindo os itens a manter.</span></label><label class="opt"><input type="radio" name="q30" value="c"><span>Porque tem mais caracteres.</span></label><label class="opt"><input type="radio" name="q30" value="d"><span>Porque a memória sensorial guarda os hífenes indefinidamente.</span></label></div><button class="btn-primary check" type="button">Verificar</button><div class="feedback" role="status" aria-live="polite"></div><details class="sol" id="sol-q30"><summary>Ver solução</summary><div class="body"><h4>Solução proposta</h4><p><strong>Solução proposta: (b).</strong> Agrupar (chunking) respeita a capacidade limitada da memória de curta duração.</p></div></details></div></div>
+<div class="item" id="q31" data-open="1"><div class="question-body"><h3><span class="qnum">31</span>Carga sobre a memória</h3><div class="meta">Tema 7 — Fatores Humanos · aberta (não conta para a pontuação)</div><p>Num formulário com dados de um passo anterior, propõe duas decisões de desenho que reduzam a carga sobre a memória, com um exemplo cada.</p><textarea aria-label="Resposta"></textarea><details class="sol" id="sol-q31"><summary>Ver solução</summary><div class="body"><h4>Resposta modelo</h4><p>Reconhecimento em vez de recordação (mostrar o resumo do passo anterior) e agrupar informação em unidades significativas (campos agrupados, listas curtas); feedback de estado para apoiar a recuperação.</p><ul class="checklist"><li>Refere a capacidade limitada (≈7±2).</li><li>Propõe pelo menos duas estratégias.</li><li>Dá um exemplo concreto cada.</li></ul></div></details></div></div>
+</section>
+</main>
+
+<footer class="panel small">
+<p><strong>Nota:</strong> as estimativas de cobertura (≈35% por avaliador; 65–75% com 3–5 avaliadores) são valores frequentemente citados em estudos e devem ser tratadas como referência, não como garantia.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var autoItems = function(){
+    return Array.prototype.slice.call(document.querySelectorAll('.item[data-auto="1"], .item[data-match="1"]'));
+  };
+  function feedback(item, type, msg){
+    var f = item.querySelector('.feedback');
+    if(!f) return;
+    f.className = 'feedback ' + type;
+    f.textContent = msg;
+  }
+  function clearFeedback(item){
+    var f = item.querySelector('.feedback');
+    if(f){ f.className='feedback'; f.textContent=''; }
+  }
+  function updateScore(){
+    var items = autoItems();
+    var correct = items.filter(function(it){ return it.dataset.state === 'correct'; }).length;
+    var confirmed = items.filter(function(it){ return it.dataset.state === 'correct' || it.dataset.state === 'wrong'; }).length;
+    var total = items.length;
+    var sc = document.getElementById('score-correct');
+    var sf = document.getElementById('score-confirmed');
+    var ta = document.getElementById('total-auto');
+    var ta2 = document.getElementById('total-auto2');
+    var bar = document.getElementById('bar');
+    if(sc) sc.textContent = correct;
+    if(sf) sf.textContent = confirmed;
+    if(ta) ta.textContent = total;
+    if(ta2) ta2.textContent = total;
+    if(bar) bar.style.width = (total ? (correct/total*100) : 0) + '%';
+  }
+
+  // MC / T-F
+  document.querySelectorAll('.item[data-auto="1"]:not([data-match="1"])').forEach(function(item){
+    var check = item.querySelector('.check');
+    var radios = Array.prototype.slice.call(item.querySelectorAll('input[type="radio"]'));
+    check.addEventListener('click', function(){
+      var selected = item.querySelector('input[type="radio"]:checked');
+      if(!selected){
+        feedback(item, 'warning', 'Seleciona uma opção antes de verificar.');
+        item.dataset.state = '';
+        updateScore();
+        return;
+      }
+      var correct = item.dataset.correct;
+      var isRight = selected.value === correct;
+      item.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('right','wrong'); });
+      if(isRight){
+        selected.closest('.opt').classList.add('right');
+        item.dataset.state = 'correct';
+        feedback(item, 'correct', 'Correto. ' + (item.dataset.expl || ''));
+      } else {
+        selected.closest('.opt').classList.add('wrong');
+        item.dataset.state = 'wrong';
+        feedback(item, 'wrong', 'Incorreto. ' + (item.dataset.expl || ''));
+      }
+      updateScore();
+    });
+    radios.forEach(function(r){
+      r.addEventListener('change', function(){
+        if(item.dataset.state){
+          item.dataset.state = '';
+          item.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('right','wrong'); });
+          clearFeedback(item);
+          updateScore();
+        }
+      });
+    });
+  });
+
+  // Matching
+  document.querySelectorAll('.item[data-match="1"]').forEach(function(item){
+    var check = item.querySelector('.check');
+    var selects = Array.prototype.slice.call(item.querySelectorAll('select[data-correct]'));
+    function reset(){
+      item.dataset.state = '';
+      item.querySelectorAll('tr').forEach(function(tr){ tr.classList.remove('ok','bad'); });
+      clearFeedback(item);
+      updateScore();
+    }
+    check.addEventListener('click', function(){
+      if(selects.some(function(s){ return !s.value; })){
+        feedback(item, 'warning', 'Seleciona uma ligação para cada linha antes de verificar.');
+        item.dataset.state = '';
+        updateScore();
+        return;
+      }
+      var okCount = 0;
+      selects.forEach(function(s){
+        var tr = s.closest('tr');
+        tr.classList.remove('ok','bad');
+        if(s.value === s.dataset.correct){ tr.classList.add('ok'); okCount++; }
+        else { tr.classList.add('bad'); }
+      });
+      if(okCount === selects.length){
+        item.dataset.state = 'correct';
+        feedback(item, 'correct', 'Correto: todas as ligações.');
+      } else {
+        item.dataset.state = 'wrong';
+        feedback(item, 'wrong', 'Incorreto: ' + okCount + ' de ' + selects.length + ' ligações.');
+      }
+      updateScore();
+    });
+    selects.forEach(function(s){
+      s.addEventListener('change', reset);
+    });
+  });
+
+  // Open items: no scoring; ensure details toggle and checkbox reset work.
+  document.querySelectorAll('.item[data-open="1"]').forEach(function(item){
+    // Nothing to score. The solution details are available.
+  });
+
+  // Global solution toggle
+  document.getElementById('toggle-sol').addEventListener('click', function(){
+    var sols = Array.prototype.slice.call(document.querySelectorAll('details.sol'));
+    var anyOpen = sols.some(function(d){ return d.open; });
+    sols.forEach(function(d){ d.open = !anyOpen; });
+  });
+
+  // Reset
+  document.getElementById('reset').addEventListener('click', function(){
+    document.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked').forEach(function(el){ el.checked = false; });
+    document.querySelectorAll('select').forEach(function(s){ s.value = ''; });
+    document.querySelectorAll('textarea').forEach(function(t){ t.value = ''; });
+    document.querySelectorAll('.item').forEach(function(item){
+      delete item.dataset.state;
+      item.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('right','wrong'); });
+      var f = item.querySelector('.feedback');
+      if(f){ f.className='feedback'; f.textContent=''; }
+      item.querySelectorAll('tr').forEach(function(tr){ tr.classList.remove('ok','bad'); });
+    });
+    document.querySelectorAll('details.sol').forEach(function(d){ d.open = false; });
+    updateScore();
+  });
+
+  updateScore();
+})();
+</script>
+
+</body></html>
