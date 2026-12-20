@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Quiz POO — Simulado de 17 de dezembro</title>
+<style>
+:root{
+  --navy:#1F3864; --navy-2:#2E5496; --bg:#F2F5FA; --card:#ffffff;
+  --text:#1B1F24; --muted:#4B5563; --line:#C7D0DC;
+  --ok:#1B6B3A; --ok-bg:#E7F3EA; --err:#A32020; --err-bg:#FBEAEA;
+  --gold:#B45309; --gold-bg:#FDF1E3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.hero{background:var(--navy);color:#fff;padding:34px 20px 40px}
+.wrap{max-width:980px;margin:0 auto}
+.kicker{margin:0;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#C9D6EA}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:10px 0 12px}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;color:var(--navy)}
+h3{font-size:20px;margin:0 0 8px;color:var(--navy)}
+.sub{margin:0;color:#DCE4EF;max-width:78ch}
+main{padding:22px 20px 60px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 14px;margin:0 0 26px;box-shadow:0 2px 10px rgba(21,42,80,.06)}
+.block-head{border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:8px}
+.block-head .sub{color:var(--muted);margin-top:6px}
+.item{border:2px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:18px 0 18px;background:#fff}
+.item:last-child{margin-bottom:6px}
+.q{font-weight:700;margin:0 0 6px;font-size:18px}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.code{background:#10233F;color:#E8EEF7;padding:14px 16px;border-radius:12px;overflow:auto;font-size:15px;line-height:1.45;margin:12px 0 4px}
+.code code{font:inherit}
+.opts{display:grid;gap:10px;margin:14px 0 4px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--navy-2);background:#F7F9FC}
+.opt input{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--navy-2)}
+.opt.checked{border-color:var(--navy);background:#EAF0FA}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg)}
+.actions{margin:14px 0 4px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--navy-2);color:#fff}
+button:hover{background:var(--navy)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F2B134;outline-offset:2px}
+button.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.feedback{margin:14px 0 4px;padding:14px 16px;border-radius:12px;border:2px solid;font-weight:700}
+.feedback.ok{background:var(--ok-bg);border-color:var(--ok);color:#123}
+.feedback.bad{background:var(--err-bg);border-color:var(--err);color:#4a1111}
+.feedback .small{display:block;font-weight:500;margin-top:6px}
+details.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.sol summary{cursor:pointer;font-weight:800;color:var(--navy-2)}
+details.sol[open] summary{margin-bottom:10px}
+.sol .body{margin-top:10px;padding:14px 16px;background:#F8FAFD;border:1px solid var(--line);border-radius:12px}
+.sol .body p{margin:8px 0}
+.sol .body ul{margin:8px 0 8px 20px;padding:0}
+.sol .body li{margin:4px 0}
+.mini{font-weight:800;color:var(--navy);margin:0 0 6px;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.pair{grid-template-columns:1fr}}
+.hud{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px 20px;display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.hud .stat{font-size:15px}
+.hud strong{font-size:18px}
+.progress{flex:1 1 220px;min-width:180px;height:12px;background:#2B4470;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;width:0;background:#7FD1A1;transition:width .2s}
+.hud button{background:#fff;color:var(--navy);border:2px solid #fff}
+.hud button:hover{background:#E8EEF7}
+.note{background:var(--gold-bg);border:2px solid var(--gold);border-radius:14px;padding:16px 18px;margin:0 0 26px}
+.note h2{margin:0 0 6px;color:var(--gold)}
+.note ul{margin:8px 0 0 20px}
+.note li{margin:4px 0}
+.open{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}
+.prompt{font-weight:800;margin:0 0 10px}
+textarea{width:100%;min-height:120px;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--text);resize:vertical}
+textarea:focus{border-color:var(--navy-2)}
+.checklist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:flex-start}
+.checklist input{margin-top:5px;width:20px;height:20px;accent-color:var(--navy-2);flex:none}
+table.match{width:100%;border-collapse:collapse;margin:12px 0 6px}
+table.match th,table.match td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:middle}
+table.match thead th{background:var(--navy);color:#fff}
+table.match tr.ok td{background:var(--ok-bg)}
+table.match tr.bad td{background:var(--err-bg)}
+table.match select{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff;min-width:120px}
+.legend{margin:10px 0 0;padding-left:20px}
+.legend li{margin:4px 0}
+code,kbd{font-family:Consolas,Menlo,monospace;font-size:.95em;background:#EEF2F8;padding:1px 5px;border-radius:5px}
+pre.code code{background:none;padding:0;color:inherit}
+.small-note{font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<p class="kicker">Programação Orientada a Objetos · 2º ano</p>
+<h1>Quiz de simulação — exame de 17 de dezembro</h1>
+<p class="sub">Baseado no exame e no resumo da unidade. 34 itens de escolha múltipla e três blocos de questões abertas. Nos itens de escolha múltipla, escolhe uma opção e pulsa em Verificar; podes mudar de opção e verificar novamente. As questões abertas têm resposta modelo para autocorreção.</p>
+</div></header>
+<div class="hud">
+  <div class="stat">Pontuação: <strong id="score-correct">0</strong> / <span id="total-auto">34</span></div>
+  <div class="stat">Confirmadas: <strong id="score-confirmed">0</strong> / <span id="total-auto2">34</span></div>
+  <div class="progress" role="progressbar" aria-label="Itens confirmados" aria-valuemin="0" aria-valuemax="34" aria-valuenow="0"><div id="bar"></div></div>
+  <button type="button" id="toggle-sol">Ver todas as soluções</button>
+  <button type="button" id="reset" class="ghost">Reiniciar</button>
+</div>
+<main><div class="wrap">
+<div class="note"><h2>Como funciona</h2><ul style="margin:8px 0 0 20px"><li>No fim de cada item de escolha múltipla, pulsa <strong>Verificar</strong>. A resposta é avaliada na altura e mostra uma explicação; podes mudar de opção e verificar outra vez.</li><li>Há <strong>34 itens</strong> de escolha múltipla. A pontuação conta apenas estes itens (1 ponto por item).</li><li>O bloco de questões abertas (Q8, Q9 e Q11) não é automatizado: escreve a tua resposta e usa a resposta modelo para autocorreção.</li><li>“Ver todas as soluções” abre ou fecha todas as explicações; “Reiniciar” apaga respostas e pontuação.</li></ul></div>
+</div></main>
+<section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 1</p>
+    <h2>Saídas de código</h2>
+    <p class="sub">Q1–Q4 · prever o que o programa imprime</p>
+  </div>
+<div class="item" data-auto="1" data-correct="b" data-expl="i = 1 e i = 2 são impressos; i = 3 chama continue e vai direto para o incremento; i = 4 é impresso; i = 5 chama break e termina o for.">
+  <p class="q" id="q1"><span class="tag">Q1</span>Represente a saída do seguinte programa (cada valor numa linha):</p>
+  <div class="opts" role="group" aria-labelledby="q1"><label class="opt"><input type="radio" name="q1" value="a"><span>1<br>2<br>4<br>5</span></label><label class="opt"><input type="radio" name="q1" value="b"><span>1<br>2<br>4</span></label><label class="opt"><input type="radio" name="q1" value="c"><span>1<br>2<br>3<br>4</span></label><label class="opt"><input type="radio" name="q1" value="d"><span>1<br>2<br>3<br>4<br>5</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex1 {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 5; i++) {
+            if (i == 3) continue;
+            if (i == 5) break;
+            System.out.println(i);
+        }
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="f(1) = 1 * 2 - 3 = -1 e f(5) = 5 * 2 - 3 = 7. Cada println é uma linha.">
+  <p class="q" id="q2"><span class="tag">Q2</span>Represente a saída do seguinte programa:</p>
+  <div class="opts" role="group" aria-labelledby="q2"><label class="opt"><input type="radio" name="q2" value="a"><span>-1<br>7</span></label><label class="opt"><input type="radio" name="q2" value="b"><span>1<br>7</span></label><label class="opt"><input type="radio" name="q2" value="c"><span>-1<br>10</span></label><label class="opt"><input type="radio" name="q2" value="d"><span>7<br>-1</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex2 {
+    static int f(int x) {
+        return x * 2 - 3;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(f(1));
+        System.out.println(f(5));
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="O array tem 3 posições, de 0 a 2. O percorre i de 0 a nomes.length - 1 e imprime o índice, dois-pontos e o nome.">
+  <p class="q" id="q3"><span class="tag">Q3</span>Represente a saída do seguinte programa:</p>
+  <div class="opts" role="group" aria-labelledby="q3"><label class="opt"><input type="radio" name="q3" value="a"><span>0: Ana<br>1: João<br>2: Marta</span></label><label class="opt"><input type="radio" name="q3" value="b"><span>1: Ana<br>2: João<br>3: Marta</span></label><label class="opt"><input type="radio" name="q3" value="c"><span>0: Ana<br>1: João</span></label><label class="opt"><input type="radio" name="q3" value="d"><span>Ana<br>João<br>Marta</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex3 {
+    public static void main(String[] args) {
+        String[] nomes = {&quot;Ana&quot;, &quot;João&quot;, &quot;Marta&quot;};
+
+        for (int i = 0; i &lt; nomes.length; i++) {
+            System.out.println(i + &quot;: &quot; + nomes[i]);
+        }
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="O constructor recebe &quot;Rita&quot; e guarda em nome; depois &quot;Olá &quot; + p.nome produz &quot;Olá Rita&quot;, com o espaço já incluído na literal.">
+  <p class="q" id="q4"><span class="tag">Q4</span>Represente a saída do seguinte programa:</p>
+  <div class="opts" role="group" aria-labelledby="q4"><label class="opt"><input type="radio" name="q4" value="a"><span>Olá Rita</span></label><label class="opt"><input type="radio" name="q4" value="b"><span>OláRita</span></label><label class="opt"><input type="radio" name="q4" value="c"><span>null</span></label><label class="opt"><input type="radio" name="q4" value="d"><span>Erro de compilação</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>class Pessoa {
+    String nome;
+    Pessoa(String n) {
+        nome = n;
+    }
+}
+
+public class Ex4 {
+    public static void main(String[] args) {
+        Pessoa p = new Pessoa(&quot;Rita&quot;);
+        System.out.println(&quot;Olá &quot; + p.nome);
+    }
+}</code></pre></div></details></div></section><section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 2</p>
+    <h2>Porque não funciona</h2>
+    <p class="sub">Q5 · identificar o erro (a–e)</p>
+  </div>
+<div class="item" data-auto="1" data-correct="a" data-expl="nums tem length 3, pelo que os índices válidos são 0, 1 e 2. Em nums[3] é lançada uma ArrayIndexOutOfBoundsException em tempo de execução.">
+  <p class="q" id="q5a"><span class="tag">Q5a</span>Este programa não faz o que se pretende. Porquê?</p>
+  <div class="opts" role="group" aria-labelledby="q5a"><label class="opt"><input type="radio" name="q5a" value="a"><span>O índice 3 não existe: o array tem 3 posições, de 0 a 2.</span></label><label class="opt"><input type="radio" name="q5a" value="b"><span>O array tem 4 posições por defeito.</span></label><label class="opt"><input type="radio" name="q5a" value="c"><span>É um erro de compilação porque nums não foi inicializado.</span></label><label class="opt"><input type="radio" name="q5a" value="d"><span>O programa imprime 3, mas com uma aviso.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex2 {
+    public static void main(String[] args) {
+        int[] nums = {1, 2, 3};
+        System.out.println(nums[3]);
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="Variáveis locais não têm valor inicial por defeito. Antes de ler a, é preciso atribuir um valor (por exemplo, int a = 0;).">
+  <p class="q" id="q5b"><span class="tag">Q5b</span>Este programa não faz o que se pretende. Porquê?</p>
+  <div class="opts" role="group" aria-labelledby="q5b"><label class="opt"><input type="radio" name="q5b" value="a"><span>A variável local a não foi inicializada; o compilador impede a sua leitura.</span></label><label class="opt"><input type="radio" name="q5b" value="b"><span>a vale 0 por defeito.</span></label><label class="opt"><input type="radio" name="q5b" value="c"><span>System.out.println não aceita variáveis int.</span></label><label class="opt"><input type="radio" name="q5b" value="d"><span>Falta um ponto e vírgula na declaração.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex3 {
+    public static void main(String[] args) {
+        int a;
+        System.out.println(a);
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="idade = 18 é uma atribuição e devolve int, não booleano, pelo que o compilador rejeita o if. Deve-se usar idade == 18.">
+  <p class="q" id="q5c"><span class="tag">Q5c</span>Este programa não faz o que se pretende. Porquê?</p>
+  <div class="opts" role="group" aria-labelledby="q5c"><label class="opt"><input type="radio" name="q5c" value="a"><span>Usa = (atribuição) em vez de == (comparação); o if espera um booleano.</span></label><label class="opt"><input type="radio" name="q5c" value="b"><span>O if só aceita variáveis do tipo String.</span></label><label class="opt"><input type="radio" name="q5c" value="c"><span>idade deve ser final.</span></label><label class="opt"><input type="radio" name="q5c" value="d"><span>Falta um else para o if.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex4 {
+    public static void main(String[] args) {
+        int idade = 18;
+
+        if (idade = 18) {
+            System.out.println(&quot;Maior de idade&quot;);
+        }
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="soma declarada int tem de devolver um valor em todos os caminhos; sem return é um erro de compilação (missing return statement). Se só queria imprimir, seria void.">
+  <p class="q" id="q5d"><span class="tag">Q5d</span>Este programa não faz o que se pretende. Porquê?</p>
+  <div class="opts" role="group" aria-labelledby="q5d"><label class="opt"><input type="radio" name="q5d" value="a"><span>O método devolve int mas não tem return; falta um valor ou deve ser void.</span></label><label class="opt"><input type="radio" name="q5d" value="b"><span>A chamada soma(3, 4) está errada por ordem dos argumentos.</span></label><label class="opt"><input type="radio" name="q5d" value="c"><span>static não pode ser usado com int.</span></label><label class="opt"><input type="radio" name="q5d" value="d"><span>Falta um main na classe.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex5 {
+    static int soma(int a, int b) {
+        System.out.println(a + b);
+    }
+
+    public static void main(String[] args) {
+        soma(3, 4);
+    }
+}</code></pre></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="A condição i &lt; 5 continua verdadeira e i nunca muda, pelo que o corpo repete para sempre. É preciso atualizar i (por exemplo, i++).">
+  <p class="q" id="q5e"><span class="tag">Q5e</span>Este programa não faz o que se pretende. Porquê?</p>
+  <div class="opts" role="group" aria-labelledby="q5e"><label class="opt"><input type="radio" name="q5e" value="a"><span>i nunca é atualizado, pelo que o ciclo é infinito.</span></label><label class="opt"><input type="radio" name="q5e" value="b"><span>while só pode ser usado com for.</span></label><label class="opt"><input type="radio" name="q5e" value="c"><span>i < 5 é sempre false.</span></label><label class="opt"><input type="radio" name="q5e" value="d"><span>Falta um break dentro do while.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><pre class="code"><code>public class Ex7 {
+    public static void main(String[] args) {
+        int i = 0;
+
+        while (i &lt; 5) {
+            System.out.println(i);
+        }
+    }
+}</code></pre></div></details></div></section><section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 3</p>
+    <h2>Corrigir o código</h2>
+    <p class="sub">Q6 · doze situações de erro (o exame traz treze exercícios)</p>
+  </div>
+<div class="item" data-auto="1" data-correct="a" data-expl="Java exige ponto e vírgula ao fim de cada instrução. Sem ele, o compilador reporta error: &#x27;;&#x27; expected.">
+  <p class="q" id="q61"><span class="tag">Q6.1</span>Correção: falha de ponto e vírgula (Ex1 e Ex13).</p>
+  <div class="opts" role="group" aria-labelledby="q61"><label class="opt"><input type="radio" name="q61" value="a"><span>Falta ponto e vírgula no fim das duas instruções.</span></label><label class="opt"><input type="radio" name="q61" value="b"><span>Falta a declaração da classe main.</span></label><label class="opt"><input type="radio" name="q61" value="c"><span>int não pode ser usado com System.out.println.</span></label><label class="opt"><input type="radio" name="q61" value="d"><span>Falta um else.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int x = 10
+System.out.println(x)</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>int x = 10;
+System.out.println(x);</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="b é um identificador inexistente no escopo. A declaração é int b = 3;.">
+  <p class="q" id="q62"><span class="tag">Q6.2</span>Correção: variável não declarada (Ex2).</p>
+  <div class="opts" role="group" aria-labelledby="q62"><label class="opt"><input type="radio" name="q62" value="a"><span>b não foi declarada; é preciso int b = 3;.</span></label><label class="opt"><input type="radio" name="q62" value="b"><span>a e b devem ser static.</span></label><label class="opt"><input type="radio" name="q62" value="c"><span>O + não funciona com int.</span></label><label class="opt"><input type="radio" name="q62" value="d"><span>Falta um ponto e vírgula após int a = 5.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int a = 5;
+b = 3;
+System.out.println(a + b);</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>int a = 5;
+int b = 3;
+System.out.println(a + b);</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="O while repete enquanto i &lt; 5. Com i fixo em 0, a condição nunca deixa de ser verdadeira. Acrescentar i++ dentro do bloco resolve.">
+  <p class="q" id="q63"><span class="tag">Q6.3</span>Correção: ciclo infinito (Ex3).</p>
+  <div class="opts" role="group" aria-labelledby="q63"><label class="opt"><input type="radio" name="q63" value="a"><span>O ciclo é infinito: i nunca é atualizado; falta i++ (ou equivalente).</span></label><label class="opt"><input type="radio" name="q63" value="b"><span>while não pode ser usado com int.</span></label><label class="opt"><input type="radio" name="q63" value="c"><span>A condição deve ser i <= 5.</span></label><label class="opt"><input type="radio" name="q63" value="d"><span>Falta um break dentro do while.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int i = 0;
+while (i &lt; 5) {
+    System.out.println(i);
+}</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>int i = 0;
+while (i &lt; 5) {
+    System.out.println(i);
+    i++;
+}</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="O array tem 3 posições. A leitura deve ser nums[2] (ou outro índice entre 0 e nums.length - 1).">
+  <p class="q" id="q64"><span class="tag">Q6.4</span>Correção: índice fora dos limites (Ex4).</p>
+  <div class="opts" role="group" aria-labelledby="q64"><label class="opt"><input type="radio" name="q64" value="a"><span>O índice 3 está fora do intervalo; o array tem posições 0–2.</span></label><label class="opt"><input type="radio" name="q64" value="b"><span>O array tem 4 posições por defeito.</span></label><label class="opt"><input type="radio" name="q64" value="c"><span>É preciso declarar nums como static.</span></label><label class="opt"><input type="radio" name="q64" value="d"><span>nums[3] devolve zero por defeito.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int[] nums = {1, 2, 3};
+System.out.println(nums[3]);</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>int[] nums = {1, 2, 3};
+System.out.println(nums[2]);</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="Em Java, == compara referências para objetos; .equals compara o conteúdo. Para &quot;Java&quot; literais pode coincidir por interning, mas não é uma garantia correta em geral.">
+  <p class="q" id="q65"><span class="tag">Q6.5</span>Correção: comparação de Strings (Ex5).</p>
+  <div class="opts" role="group" aria-labelledby="q65"><label class="opt"><input type="radio" name="q65" value="a"><span>== compara referências; para o conteúdo usa s.equals("Java").</span></label><label class="opt"><input type="radio" name="q65" value="b"><span>== compara conteúdo; está correto.</span></label><label class="opt"><input type="radio" name="q65" value="c"><span>String é um tipo primitivo, pelo que == é obrigatório.</span></label><label class="opt"><input type="radio" name="q65" value="d"><span>Deve-se usar s = "Java" dentro do if.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>String s = &quot;Java&quot;;
+if (s == &quot;Java&quot;) {
+    System.out.println(&quot;Correto&quot;);
+}</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>String s = &quot;Java&quot;;
+if (s.equals(&quot;Java&quot;)) {
+    System.out.println(&quot;Correto&quot;);
+}</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="Do jeito atual, o método não devolve nada mas promete int. Duas correções: adicionar return x * 2; e remover o println, ou declarar void e não fazer int r = dobro(5);.">
+  <p class="q" id="q66"><span class="tag">Q6.6</span>Correção: método int sem return (Ex6).</p>
+  <div class="opts" role="group" aria-labelledby="q66"><label class="opt"><input type="radio" name="q66" value="a"><span>O método devolve int mas não tem return; ou se torna void e não se atribui o resultado.</span></label><label class="opt"><input type="radio" name="q66" value="b"><span>static não pode ser usado com int.</span></label><label class="opt"><input type="radio" name="q66" value="c"><span>dobro deve ser um constructor.</span></label><label class="opt"><input type="radio" name="q66" value="d"><span>Falta um ponto e vírgula na chamada.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>static int dobro(int x) {
+    System.out.println(x * 2);
+}
+int r = dobro(5);</code></pre></div><div><p class="mini">Correção 1</p><pre class="code"><code>static int dobro(int x) {
+    return x * 2;
+}
+int r = dobro(5);</code></pre></div><div><p class="mini">Correção 2</p><pre class="code"><code>static void dobro(int x) {
+    System.out.println(x * 2);
+}</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="Um constructor tem o nome da classe e não declara tipo de retorno. Com void, o compilador trata-o como um método normal e new Pessoa(&quot;Ana&quot;) deixa de funcionar.">
+  <p class="q" id="q67"><span class="tag">Q6.7</span>Correção: constructor com tipo de retorno (Ex7).</p>
+  <div class="opts" role="group" aria-labelledby="q67"><label class="opt"><input type="radio" name="q67" value="a"><span>Um constructor não pode ter tipo de retorno; remover o void.</span></label><label class="opt"><input type="radio" name="q67" value="b"><span>Pessoa deve ser abstract.</span></label><label class="opt"><input type="radio" name="q67" value="c"><span>O parâmetro deve ser final.</span></label><label class="opt"><input type="radio" name="q67" value="d"><span>nome deve ser static.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>class Pessoa {
+    String nome;
+    void Pessoa(String n) {
+        nome = n;
+    }
+}</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>class Pessoa {
+    String nome;
+    Pessoa(String n) {
+        nome = n;
+    }
+}</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="main é static e não tem um objeto Pessoa. Ou soma passa a static, ou se cria um objeto e chama-soma na instância.">
+  <p class="q" id="q68"><span class="tag">Q6.8</span>Correção: método não estático chamado de contexto estático (Ex8).</p>
+  <div class="opts" role="group" aria-labelledby="q68"><label class="opt"><input type="radio" name="q68" value="a"><span>soma é não estática e é chamada de um contexto estático; fazer static ou criar um objeto.</span></label><label class="opt"><input type="radio" name="q68" value="b"><span>soma deve ser private.</span></label><label class="opt"><input type="radio" name="q68" value="c"><span>3 e 4 são tipos incompatíveis.</span></label><label class="opt"><input type="radio" name="q68" value="d"><span>Falta um return em main.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int soma(int a, int b) {
+    return a + b;
+}
+
+public static void main(String[] args) {
+    int r = soma(3, 4);
+}</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>static int soma(int a, int b) {
+    return a + b;
+}
+
+public static void main(String[] args) {
+    int r = soma(3, 4);
+}</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="double→int é uma conversão estreiting (perda de precisão); Java exige cast explícito. Com (int) x, 9.7 torna-se 9 (truncação, não arredondamento).">
+  <p class="q" id="q69"><span class="tag">Q6.9</span>Correção: casting double para int (Ex9).</p>
+  <div class="opts" role="group" aria-labelledby="q69"><label class="opt"><input type="radio" name="q69" value="a"><span>A conversão double→int perde dados e exige cast: int y = (int) x; (resulta 9), ou declarar y como double.</span></label><label class="opt"><input type="radio" name="q69" value="b"><span>A conversão é automática e segura.</span></label><label class="opt"><input type="radio" name="q69" value="c"><span>x deve ser int.</span></label><label class="opt"><input type="radio" name="q69" value="d"><span>+ é obrigatório na atribuição.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>double x = 9.7;
+int y = x;
+System.out.println(y);</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>double x = 9.7;
+int y = (int) x;
+System.out.println(y);</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="O código compila, mas em execução Integer.parseInt(&quot;abc&quot;) lança NumberFormatException. Só se corrige com um número válido ou com tratamento (try/catch) e validação.">
+  <p class="q" id="q610"><span class="tag">Q6.10</span>Correção: parseInt com texto inválido (Ex10).</p>
+  <div class="opts" role="group" aria-labelledby="q610"><label class="opt"><input type="radio" name="q610" value="a"><span>parseInt lança NumberFormatException em tempo de execução; usar um valor válido ou tratar com try/catch.</span></label><label class="opt"><input type="radio" name="q610" value="b"><span>É um erro de compilação porque "abc" não é um literal int.</span></label><label class="opt"><input type="radio" name="q610" value="c"><span>parseInt devolve 0 para texto inválido.</span></label><label class="opt"><input type="radio" name="q610" value="d"><span>Falta um ponto e vírgula.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int n = Integer.parseInt(&quot;abc&quot;);</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>try {
+    int n = Integer.parseInt(&quot;123&quot;);
+    System.out.println(n);
+} catch (NumberFormatException e) {
+    System.out.println(&quot;Número inválido&quot;);
+}</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="A notação correta coloca os colchetes no tipo: int[] nums. A forma int nums = {...} não é válida para arrays.">
+  <p class="q" id="q611"><span class="tag">Q6.11</span>Correção: declaração de array (Ex11).</p>
+  <div class="opts" role="group" aria-labelledby="q611"><label class="opt"><input type="radio" name="q611" value="a"><span>A declaração de array deve ser int[] nums = {1, 2, 3, 4};.</span></label><label class="opt"><input type="radio" name="q611" value="b"><span>int[] deve ser escrito como int ... nums.</span></label><label class="opt"><input type="radio" name="q611" value="c"><span>Os valores devem ser separados por pontos e vírgulas.</span></label><label class="opt"><input type="radio" name="q611" value="d"><span>nums deve ser static.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>int nums = {1, 2, 3, 4};</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>int[] nums = {1, 2, 3, 4};</code></pre></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="Em Java, os parâmetros precisam de tipo: static int soma(int a, int b). A chamada tem de passar dois argumentos: soma(3, 4).">
+  <p class="q" id="q612"><span class="tag">Q6.12</span>Correção: parâmetros e número de argumentos (Ex12).</p>
+  <div class="opts" role="group" aria-labelledby="q612"><label class="opt"><input type="radio" name="q612" value="a"><span>Faltam os tipos nos parâmetros (int a, int b) e a chamada tem apenas 1 argumento para 2 parâmetros.</span></label><label class="opt"><input type="radio" name="q612" value="b"><span>soma não pode ser static.</span></label><label class="opt"><input type="radio" name="q612" value="c"><span>return só existe em void.</span></label><label class="opt"><input type="radio" name="q612" value="d"><span>3 é do tipo errado.</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Erro</p><pre class="code"><code>static int soma(a, b) {
+    return a + b;
+}
+System.out.println(soma(3));</code></pre></div><div><p class="mini">Correção</p><pre class="code"><code>static int soma(int a, int b) {
+    return a + b;
+}
+System.out.println(soma(3, 4));</code></pre></div></div></div></details></div><details class="sol"><summary>Ver quadro-resumo dos 13 exercícios do exame</summary><div class="body"><p class="mini">Quadro-resumo dos 13 exercícios do exame</p><table class="match"><thead><tr><th style="width:14%">Exercício</th><th style="width:30%">Erro</th><th>Correção</th></tr></thead><tbody><tr><td>Ex1 / Ex13</td><td>Falta ponto e vírgula</td><td>Adicionar <code>;</code> ao fim das instruções.</td></tr><tr><td>Ex2</td><td>b não declarada</td><td><code>int b = 3;</code></td></tr><tr><td>Ex3</td><td>while sem atualização de i</td><td>Acrescentar <code>i++;</code> dentro do bloco.</td></tr><tr><td>Ex4</td><td>nums[3] fora dos limites</td><td>Usar <code>nums[2]</code> (0–2).</td></tr><tr><td>Ex5</td><td><code>==</code> em String</td><td><code>s.equals("Java")</code>.</td></tr><tr><td>Ex6</td><td>método int sem return</td><td><code>return x * 2;</code> ou declarar <code>void</code>.</td></tr><tr><td>Ex7</td><td>constructor com <code>void</code></td><td>Remover o <code>void</code>.</td></tr><tr><td>Ex8</td><td>método não estático em contexto estático</td><td>Fazer <code>static</code> ou criar um objeto.</td></tr><tr><td>Ex9</td><td>double→int sem cast</td><td><code>int y = (int) x;</code> (resulta 9).</td></tr><tr><td>Ex10</td><td>parseInt("abc")</td><td>Valor válido ou <code>try/catch</code> com <code>NumberFormatException</code>.</td></tr><tr><td>Ex11</td><td>declaração <code>int nums = {...}</code></td><td><code>int[] nums = {1, 2, 3, 4};</code></td></tr><tr><td>Ex12</td><td>parâmetros sem tipos / 1 argumento</td><td><code>int a, int b</code> e <code>soma(3, 4)</code>.</td></tr></tbody></table></div></details></section><section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 4</p>
+    <h2>Completar o programa</h2>
+    <p class="sub">Q7 · três completamentos</p>
+  </div>
+<div class="item" data-auto="1" data-correct="a" data-expl="A função é declarada int e deve devolver um int. return n * 2; cumpre isso; o println não devolve valor.">
+  <p class="q" id="q71"><span class="tag">Q7.1</span>Completa a função que retorna o dobro de um número.</p>
+  <div class="opts" role="group" aria-labelledby="q71"><label class="opt"><input type="radio" name="q71" value="a"><span>return n * 2;</span></label><label class="opt"><input type="radio" name="q71" value="b"><span>System.out.println(n * 2);</span></label><label class="opt"><input type="radio" name="q71" value="c"><span>return n * n;</span></label><label class="opt"><input type="radio" name="q71" value="d"><span>void n * 2</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Código completo</p><pre class="code"><code>static int dobro(int n) {
+    return n * 2;
+}</code></pre></div><div><p class="mini">Resultado</p><p>dobro(5) devolve 10.</p></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="A inicialização precisa de declarar i (int i = 1), a condição deve incluir o 5 (i &lt;= 5) e o incremento é i++. As opções b e c imprimem 1–4; a d imprime 0–5.">
+  <p class="q" id="q72"><span class="tag">Q7.2</span>Completa o for para imprimir os números de 1 a 5.</p>
+  <div class="opts" role="group" aria-labelledby="q72"><label class="opt"><input type="radio" name="q72" value="a"><span>int i = 1; i <= 5; i++</span></label><label class="opt"><input type="radio" name="q72" value="b"><span>i = 1; i < 5; i++</span></label><label class="opt"><input type="radio" name="q72" value="c"><span>int i = 1; i < 5; i++</span></label><label class="opt"><input type="radio" name="q72" value="d"><span>int i = 0; i <= 5; i++</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Código completo</p><pre class="code"><code>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}</code></pre></div><div><p class="mini">Saída</p><p>1<br>2<br>3<br>4<br>5</p></div></div></div></details></div><div class="item" data-auto="1" data-correct="a" data-expl="O constructor tem o nome da classe, sem tipo de retorno, e aceita String. Atribuir n a nome torna o valor recebido disponível; a opção d ignora o parâmetro.">
+  <p class="q" id="q73"><span class="tag">Q7.3</span>Completa o construtor de Pessoa para receber e guardar o nome.</p>
+  <div class="opts" role="group" aria-labelledby="q73"><label class="opt"><input type="radio" name="q73" value="a"><span>Pessoa(String n) { nome = n; }</span></label><label class="opt"><input type="radio" name="q73" value="b"><span>void Pessoa(String n) { nome = n; }</span></label><label class="opt"><input type="radio" name="q73" value="c"><span>Pessoa(int n) { nome = n; }</span></label><label class="opt"><input type="radio" name="q73" value="d"><span>Pessoa(String n) { nome = "Carlos"; }</span></label></div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+<details class="sol"><summary>Ver solução e explicação</summary><div class="body"><div class="pair"><div><p class="mini">Código completo</p><pre class="code"><code>class Pessoa {
+    String nome;
+    Pessoa(String n) {
+        nome = n;
+    }
+}</code></pre></div><div><p class="mini">Uso</p><pre class="code"><code>Pessoa p = new Pessoa(&quot;Carlos&quot;);
+System.out.println(p.nome);</code></pre></div></div></div></details></div></section><section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 5</p>
+    <h2>Verdadeiro ou falso</h2>
+    <p class="sub">Q10 · nove afirmações</p>
+  </div>
+<div class="item" data-auto="1" data-correct="f" data-expl="Uma classe tem um único ponto de entrada main (sem sobrecarga considerada para a execução). Outros métodos main comassinaturas diferentes são sobrecargas, não vários pontos de entrada.">
+  <p class="q" id="q101"><span class="tag">Q10.1</span>Em Java, uma classe pode ter vários métodos main.</p>
+  <div class="opts" role="group" aria-labelledby="q101">
+    <label class="opt"><input type="radio" name="q101" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q101" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>Uma classe tem um único ponto de entrada main (sem sobrecarga considerada para a execução). Outros métodos main comassinaturas diferentes são sobrecargas, não vários pontos de entrada.</p></div></details>
+</div><div class="item" data-auto="1" data-correct="v" data-expl="O tamanho é definido na criação e não muda; para mais espaços é preciso um novo array (ou ArrayList).">
+  <p class="q" id="q102"><span class="tag">Q10.2</span>Arrays em Java têm tamanho fixo.</p>
+  <div class="opts" role="group" aria-labelledby="q102">
+    <label class="opt"><input type="radio" name="q102" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q102" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>O tamanho é definido na criação e não muda; para mais espaços é preciso um novo array (ou ArrayList).</p></div></details>
+</div><div class="item" data-auto="1" data-correct="f" data-expl="String é uma classe (referência), não um tipo primitivo. Os primitivos incluem int, double, char, boolean, etc.">
+  <p class="q" id="q103"><span class="tag">Q10.3</span>String é um tipo primitivo.</p>
+  <div class="opts" role="group" aria-labelledby="q103">
+    <label class="opt"><input type="radio" name="q103" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q103" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>String é uma classe (referência), não um tipo primitivo. Os primitivos incluem int, double, char, boolean, etc.</p></div></details>
+</div><div class="item" data-auto="1" data-correct="f" data-expl="== compara referências (endereço); para o conteúdo usa .equals (ou equalsIgnoreCase).">
+  <p class="q" id="q104"><span class="tag">Q10.4</span>O operador == compara o conteúdo de Strings.</p>
+  <div class="opts" role="group" aria-labelledby="q104">
+    <label class="opt"><input type="radio" name="q104" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q104" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>== compara referências (endereço); para o conteúdo usa .equals (ou equalsIgnoreCase).</p></div></details>
+</div><div class="item" data-auto="1" data-correct="v" data-expl="Um método sem valor de retorno é declarado void; se devolve algo, o tipo correspondente é obrigatório.">
+  <p class="q" id="q105"><span class="tag">Q10.5</span>Todo método que não retorna nada deve ser declarado como void.</p>
+  <div class="opts" role="group" aria-labelledby="q105">
+    <label class="opt"><input type="radio" name="q105" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q105" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>Um método sem valor de retorno é declarado void; se devolve algo, o tipo correspondente é obrigatório.</p></div></details>
+</div><div class="item" data-auto="1" data-correct="f" data-expl="Java suporta herança simples de classes: uma classe só estende uma superclasse. (Interfaces podem ser várias.)">
+  <p class="q" id="q106"><span class="tag">Q10.6</span>Uma classe pode herdar de várias superclasses.</p>
+  <div class="opts" role="group" aria-labelledby="q106">
+    <label class="opt"><input type="radio" name="q106" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q106" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>Java suporta herança simples de classes: uma classe só estende uma superclasse. (Interfaces podem ser várias.)</p></div></details>
+</div><div class="item" data-auto="1" data-correct="v" data-expl="Um método final não pode ser sobrescrito pelas subclasses.">
+  <p class="q" id="q107"><span class="tag">Q10.7</span>Métodos final não podem ser sobrescritos.</p>
+  <div class="opts" role="group" aria-labelledby="q107">
+    <label class="opt"><input type="radio" name="q107" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q107" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>Um método final não pode ser sobrescrito pelas subclasses.</p></div></details>
+</div><div class="item" data-auto="1" data-correct="v" data-expl="super() chama o constructor da superclasse; deve ser a primeira instrução do constructor da subclasse.">
+  <p class="q" id="q108"><span class="tag">Q10.8</span>super() chama o construtor da superclasse.</p>
+  <div class="opts" role="group" aria-labelledby="q108">
+    <label class="opt"><input type="radio" name="q108" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q108" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>super() chama o constructor da superclasse; deve ser a primeira instrução do constructor da subclasse.</p></div></details>
+</div><div class="item" data-auto="1" data-correct="f" data-expl="Todas as classes herdam de Object, mas necessariamente não diretamente se já tiverem uma superclasse; a frase &quot;diretamente&quot; é falsa.">
+  <p class="q" id="q109"><span class="tag">Q10.9</span>Todas as classes herdam diretamente de Object.</p>
+  <div class="opts" role="group" aria-labelledby="q109">
+    <label class="opt"><input type="radio" name="q109" value="v"><span>Verdadeiro</span></label>
+    <label class="opt"><input type="radio" name="q109" value="f"><span>Falso</span></label>
+  </div>
+  <div class="actions"><button type="button" class="check">Verificar</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p>Todas as classes herdam de Object, mas necessariamente não diretamente se já tiverem uma superclasse; a frase &quot;diretamente&quot; é falsa.</p></div></details>
+</div></section><section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 6</p>
+    <h2>Correspondências</h2>
+    <p class="sub">Q12 · ligar código e descrição</p>
+  </div>
+<div class="item" data-auto="1" data-match="1">
+  <p class="q" id="q12"><span class="tag">Q12</span>Liga cada instrução à descrição correspondente (1–5).</p>
+  <table class="match">
+    <thead><tr><th style="width:60%">Instrução</th><th>Resposta</th></tr></thead>
+    <tbody><tr data-row="A"><td><code>System.out.println(x);</code></td><td><select data-correct="4" aria-label="Resposta para A"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr><tr data-row="B"><td><code>int[] v = new int[5];</code></td><td><select data-correct="1" aria-label="Resposta para B"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr><tr data-row="C"><td><code>if (x > 10)</code></td><td><select data-correct="2" aria-label="Resposta para C"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr><tr data-row="D"><td><code>for (int i = 0; i < 10; i++)</code></td><td><select data-correct="5" aria-label="Resposta para D"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr><tr data-row="E"><td><code>class Pessoa { }</code></td><td><select data-correct="3" aria-label="Resposta para E"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td></tr></tbody>
+  </table>
+  <p class="mini" style="margin:14px 0 4px">Descrições</p>
+  <ol class="legend"><li>Cria um vetor com 5 posições</li><li>Estrutura de seleção</li><li>Define uma classe</li><li>Imprime um valor no ecrã</li><li>Estrutura de repetição</li></ol>
+  <div class="actions"><button type="button" class="check">Verificar correspondências</button></div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <details class="sol"><summary>Ver solução e explicação</summary><div class="body"><p><strong>A → 4</strong> · <strong>B → 1</strong> · <strong>C → 2</strong> · <strong>D → 5</strong> · <strong>E → 3</strong></p><p><code>println</code> imprime; <code>new int[5]</code> cria o vetor; <code>if</code> seleciona; <code>for</code> repete; <code>class</code> define um tipo.</p></div></details>
+</div></section><section class="block">
+  <div class="block-head">
+    <p class="kicker">Bloco 7</p>
+    <h2>Questões abertas</h2>
+    <p class="sub">Q8, Q9 e Q11 · responder e autocorrigir (não pontuam)</p>
+  </div>
+<div class="item" data-open="1"><p class="q" id="Q8.1"><span class="tag">Q8.1</span>Explique a diferença entre um método estático e um método não estático.</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.1"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>Um método <strong>estático</strong> pertence à classe e chama-se pelo nome da classe (por exemplo, <code>Math.sqrt(4)</code>); não precisa de objeto e não acessa campos de instância.</li><li>Um método <strong>não estático</strong> (de instância) pertence ao objeto e chama-se através de uma instância (por exemplo, <code>p.soma()</code>); pode acessar campos e métodos dessa instância.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q8.2"><span class="tag">Q8.2</span>O que é um constructor e para que serve?</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.2"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>É um método especial com o nome da classe e sem tipo de retorno.</li><li>É chamado automaticamente por <code>new</code> quando o objeto é criado.</li><li>Serve para inicializar o estado do objeto (atribuir campos).</li><li>Pode sobrecarregar-se com diferentes listas de parâmetros.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q8.3"><span class="tag">Q8.3</span>O que acontece quando tentamos aceder a uma posição inválida de um array?</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.3"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>O índice tem de estar entre 0 e <code>length - 1</code>.</li><li>Se for negativo ou maior ou igual a <code>length</code>, lança-se <code>ArrayIndexOutOfBoundsException</code> em tempo de execução.</li><li>Se não for tratada com <code>try/catch</code>, o termina a execução e mostra a stack trace.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q8.4"><span class="tag">Q8.4</span>Explique, com as suas palavras, o que é encapsulamento numa classe.</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.4"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>O estado (campos) e o comportamento (métodos) são juntados numa classe.</li><li>O acesso direto ao estado é limitado (por exemplo, <code>private</code>).</li><li>A classe expõe um controlado conjunto de métodos (interface pública).</li><li>Protege a consistência dos dados, porque as alterações passam pelos métodos da própria classe.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q8.5"><span class="tag">Q8.5</span>Qual a vantagem de usar funções num programa?</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.5"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>Reutilização de código e menor duplicação.</li><li>Programação mais legível e organizada.</li><li>Fácil de testar e de manter; alterações num só sítio.</li><li>Permite abstrair a lógica e nomear operações.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q8.6"><span class="tag">Q8.6</span>Descreva o funcionamento do comando for em Java.</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.6"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>Inicialização: declara e inicializa a variável de iteração.</li><li>Condição: avaliada antes de cada iteração; se falsa, o ciclo termina.</li><li>Corpo: executa as instruções do <code>for</code>.</li><li>Incremento/decremento: atualiza a variável após cada iteração.</li><li>Ordem típica: <code>for (int i = 0; i < n; i++)</code>.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q8.7"><span class="tag">Q8.7</span>Para que serve a palavra-chave return?</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q8.7"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>Devolve um valor para quem chamou o método (o tipo tem de corresponder ao de retorno).</li><li>Pode encatar a execução antes do fim do método (<code>return;</code> em <code>void</code>).</li><li>Se não houver <code>return</code> num método não <code>void</code>, é erro de compilação.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="q9"><span class="tag">Q9</span>Implementa o programa com as classes <code>FuncionarioHora</code> e <code>FuncionarioComissao</code>.</p><div class="note" style="margin:12px 0 0"><p style="margin:0"><strong>Especificações</strong></p><ul style="margin:8px 0 0 20px"><li><code>FuncionarioHora</code>: trabalhador pago por hora. Salário = <code>salarioBase + horasTrabalhadas * valorHora</code>.</li><li><code>FuncionarioComissao</code>: trabalhador que recebe comissão. Salário = <code>salarioBase + vendas * percentagem</code>.</li></ul><p class="small-note" style="margin:8px 0 0">Se a percentagem estiver em porcentagem (por exemplo, 10 para 10%), divide por 100 antes de usar.</p></div><p class="prompt" style="margin-top:14px">Escreve o teu código:</p><textarea placeholder="class FuncionarioHora { ... }" aria-label="O teu código"></textarea><ul class="checklist"><li><input type="checkbox" id="c9a"><label for="c9a">Representa os dois tipos de trabalhadores.</label></li><li><input type="checkbox" id="c9b"><label for="c9b">Calcula salarioBase + horasTrabalhadas * valorHora.</label></li><li><input type="checkbox" id="c9c"><label for="c9c">Calcula salarioBase + vendas * percentagem.</label></li><li><input type="checkbox" id="c9d"><label for="c9d">Tem um método que devolve o salário.</label></li><li><input type="checkbox" id="c9e"><label for="c9e">O código está consistente (tipos e nomes) e compila.</label></li></ul><details class="sol"><summary>Ver solução modelo</summary><div class="body"><pre class="code"><code>class FuncionarioHora {
+    private double salarioBase;
+    private int horasTrabalhadas;
+    private double valorHora;
+
+    FuncionarioHora(double salarioBase, int horasTrabalhadas, double valorHora) {
+        this.salarioBase = salarioBase;
+        this.horasTrabalhadas = horasTrabalhadas;
+        this.valorHora = valorHora;
+    }
+
+    double salario() {
+        return salarioBase + horasTrabalhadas * valorHora;
+    }
+}
+
+class FuncionarioComissao {
+    private double salarioBase;
+    private double vendas;
+    private double percentagem;
+
+    FuncionarioComissao(double salarioBase, double vendas, double percentagem) {
+        this.salarioBase = salarioBase;
+        this.vendas = vendas;
+        this.percentagem = percentagem;
+    }
+
+    double salario() {
+        return salarioBase + vendas * percentagem;
+    }
+}</code></pre><p class="small-note" style="margin:10px 0 0">Exemplo de uso: <code>new FuncionarioHora(800, 10, 15).salario()</code> → 950.0.</p></div></details></div><div class="item" data-open="1"><p class="q" id="Q11.1"><span class="tag">Q11.1</span>Explica com as tuas palavras o que é encapsulamento em programação orientada a objetos.</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q11.1"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>Encapsulamento é ocultar os detalhes internos de uma classe e expor apenas uma interface controlada.</li><li>Em geral, campos são <code>private</code> e o acesso faz-se por métodos públicos (getters/setters ou métodos que operam sobre eles).</li><li>Benefício: proteger os invariantes e permitir mudar a implementação sem quebrar os utilizadores da classe.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q11.2"><span class="tag">Q11.2</span>Qual é a diferença entre método estático e método de instância? Dá exemplos simples.</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q11.2"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li><strong>Estático:</strong> pertence à classe; chama-se <code>Classe.metodo()</code>; não tem <code>this</code> e não acessa campos de instância. Ex.: <code>Math.sqrt(4)</code>.</li><li><strong>De instância:</strong> pertence ao objeto; chama-se <code>objeto.metodo()</code>; pode acessar campos de instância. Ex.: <code>scanner.nextLine()</code>.</li></ul></div></details></div><div class="item" data-open="1"><p class="q" id="Q11.3"><span class="tag">Q11.3</span>O que acontece quando uma exceção não é tratada com try/catch? Dá um exemplo.</p><textarea placeholder="Escreve a tua resposta..." aria-label="Resposta à questão Q11.3"></textarea><details class="sol"><summary>Ver resposta modelo</summary><div class="body"><ul><li>Se a exceção não é capturada, propaga-se para cima e a execução da thread termina; a JVM imprime a stack trace.</li><li>Exemplo: <code>int[] a = {1, 2}; System.out.println(a[5]);</code> → <code>ArrayIndexOutOfBoundsException</code>.</li><li>Tratamento com <code>try/catch</code> permite continuar ou assumir uma decisão de forma controlada.</li></ul></div></details></div></section>
+<script>
+(function () {
+  "use strict";
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item[data-auto]"));
+  var total = items.length;
+  var correctEl = document.getElementById("score-correct");
+  var confirmedEl = document.getElementById("score-confirmed");
+  var totalEl = document.getElementById("total-auto");
+  var totalEl2 = document.getElementById("total-auto2");
+  var bar = document.getElementById("bar");
+  if (totalEl) totalEl.textContent = total;
+  if (totalEl2) totalEl2.textContent = total;
+
+  function update() {
+    var correct = 0, confirmed = 0;
+    items.forEach(function (it) {
+      if (it.dataset.state === "ok") correct++;
+      if (it.dataset.state) confirmed++;
+    });
+    correctEl.textContent = correct;
+    confirmedEl.textContent = confirmed;
+    var pct = total ? (confirmed / total * 100) : 0;
+    bar.style.width = pct + "%";
+  }
+
+  function showFeedback(it, ok, text) {
+    var fb = it.querySelector(".feedback");
+    fb.hidden = false;
+    fb.className = "feedback " + (ok ? "ok" : "bad");
+    fb.textContent = "";
+    var first = document.createElement("span");
+    first.textContent = ok ? "Correto." : "Incorreto.";
+    var small = document.createElement("span");
+    small.className = "small";
+    small.textContent = text;
+    fb.appendChild(first);
+    fb.appendChild(small);
+  }
+
+  function markLabels(it, selectedValue, ok) {
+    Array.prototype.forEach.call(it.querySelectorAll(".opt"), function (l) {
+      l.classList.remove("checked", "right", "wrong");
+      var input = l.querySelector("input");
+      if (!input) return;
+      if (input.value === it.dataset.correct) l.classList.add("right");
+      if (input.value === selectedValue && !ok) l.classList.add("wrong");
+    });
+  }
+
+  items.forEach(function (it) {
+    var btn = it.querySelector(".check");
+    if (!btn) return;
+    function clearState() {
+      delete it.dataset.state;
+      Array.prototype.forEach.call(it.querySelectorAll(".opt"), function (l) {
+        l.classList.remove("checked", "right", "wrong");
+      });
+      var fb = it.querySelector(".feedback");
+      fb.hidden = true;
+      fb.className = "feedback";
+      update();
+    }
+    Array.prototype.forEach.call(it.querySelectorAll("input[type=radio]"), function (r) {
+      r.addEventListener("change", function () {
+        Array.prototype.forEach.call(it.querySelectorAll(".opt"), function (l) {
+          l.classList.remove("checked", "right", "wrong");
+        });
+        var lbl = r.closest(".opt");
+        if (lbl) lbl.classList.add("checked");
+        clearState();
+      });
+    });
+    btn.addEventListener("click", function () {
+      var sel = it.querySelector("input:checked");
+      if (!sel) {
+        var fb0 = it.querySelector(".feedback");
+        fb0.hidden = false;
+        fb0.className = "feedback bad";
+        fb0.textContent = "Seleciona uma opção antes de verificar.";
+        return;
+      }
+      var ok = sel.value === it.dataset.correct;
+      it.dataset.state = ok ? "ok" : "bad";
+      markLabels(it, sel.value, ok);
+      showFeedback(it, ok, it.dataset.expl);
+      update();
+    });
+  });
+
+  document.querySelectorAll(".item[data-match]").forEach(function (it) {
+    var btn = it.querySelector(".check");
+    btn.addEventListener("click", function () {
+      var selects = Array.prototype.slice.call(it.querySelectorAll("select[data-correct]"));
+      var okCount = 0, missing = 0;
+      selects.forEach(function (sel) {
+        var row = sel.closest("tr");
+        row.classList.remove("ok", "bad");
+        if (!sel.value) { missing++; row.classList.add("bad"); return; }
+        if (sel.value === sel.dataset.correct) { okCount++; row.classList.add("ok"); }
+        else { row.classList.add("bad"); }
+      });
+      var allOk = okCount === selects.length && missing === 0;
+      it.dataset.state = allOk ? "ok" : "bad";
+      var fb = it.querySelector(".feedback");
+      fb.hidden = false;
+      fb.className = "feedback " + (allOk ? "ok" : "bad");
+      fb.textContent = allOk
+        ? "Todas as correspondências estão corretas."
+        : "Correspondências corretas: " + okCount + " de " + selects.length + "." + (missing ? " Escolhe uma opção em todas as linhas." : "");      update();
+    });
+    Array.prototype.forEach.call(it.querySelectorAll("select"), function (sel) {
+      sel.addEventListener("change", function () {
+        delete it.dataset.state;
+        Array.prototype.forEach.call(it.querySelectorAll("tr"), function (r) { r.classList.remove("ok", "bad"); });
+        var fb = it.querySelector(".feedback");
+        fb.hidden = true;
+        fb.className = "feedback";
+        update();
+      });
+    });
+  });
+
+  document.getElementById("toggle-sol").addEventListener("click", function () {
+    var ds = Array.prototype.slice.call(document.querySelectorAll("details.sol"));
+    var anyOpen = ds.some(function (d) { return d.open; });
+    ds.forEach(function (d) { d.open = !anyOpen; });
+    this.textContent = anyOpen ? "Ver todas as soluções" : "Ocultar todas as soluções";
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    document.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; });
+    document.querySelectorAll("select").forEach(function (s) { s.value = ""; });
+    document.querySelectorAll("textarea").forEach(function (t) { t.value = ""; });
+    document.querySelectorAll(".checklist input").forEach(function (c) { c.checked = false; });
+    document.querySelectorAll(".item").forEach(function (it) {
+      delete it.dataset.state;
+      Array.prototype.forEach.call(it.querySelectorAll(".opt"), function (l) {
+        l.classList.remove("checked", "right", "wrong");
+      });
+      Array.prototype.forEach.call(it.querySelectorAll("tr"), function (r) {
+        r.classList.remove("ok", "bad");
+      });
+      var fb = it.querySelector(".feedback");
+      if (fb) { fb.hidden = true; fb.className = "feedback"; fb.textContent = ""; }
+    });
+    document.querySelectorAll("details.sol").forEach(function (d) { d.open = false; });
+    document.getElementById("toggle-sol").textContent = "Ver todas as soluções";
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

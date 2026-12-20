@@ -1,92 +1,1339 @@
 // Tabelas reconstituídas dos quadros dos PDFs cuja extração ficou em texto corrido.
 const QUIZ_TABLES = {
     "ex-aula2.pdf:3:prompt": {
-        marker: "Variável Classificação Sistema operativo utilizado Número de falhas de uma aplicação num dia Tempo de resposta de uma API (ms) Prioridade de um incidente: baixa, média, alta, crítica Número de dispositivos ligados a uma rede Temperatura do processador Linguagem de programação preferida Espaço ocupado por uma base de dados (Gb)",
-        caption: "Classifique cada variável", columns: ["Variável", "Classificação"],
-        editable: true,
-        rows: [["Sistema operativo utilizado", ""], ["Número de falhas de uma aplicação num dia", ""], ["Tempo de resposta de uma API (ms)", ""], ["Prioridade de um incidente", ""], ["Número de dispositivos ligados a uma rede", ""], ["Temperatura do processador", ""], ["Linguagem de programação preferida", ""], ["Espaço ocupado por uma base de dados (Gb)", ""]]
+        "marker": "Variável Classificação Sistema operativo utilizado Número de falhas de uma aplicação num dia Tempo de resposta de uma API (ms) Prioridade de um incidente: baixa, média, alta, crítica Número de dispositivos ligados a uma rede Temperatura do processador Linguagem de programação preferida Espaço ocupado por uma base de dados (Gb)",
+        "caption": "Classifique cada variável",
+        "columns": [
+            "Variável",
+            "Classificação"
+        ],
+        "editable": true,
+        "rows": [
+            [
+                "Sistema operativo utilizado",
+                ""
+            ],
+            [
+                "Número de falhas de uma aplicação num dia",
+                ""
+            ],
+            [
+                "Tempo de resposta de uma API (ms)",
+                ""
+            ],
+            [
+                "Prioridade de um incidente",
+                ""
+            ],
+            [
+                "Número de dispositivos ligados a uma rede",
+                ""
+            ],
+            [
+                "Temperatura do processador",
+                ""
+            ],
+            [
+                "Linguagem de programação preferida",
+                ""
+            ],
+            [
+                "Espaço ocupado por uma base de dados (Gb)",
+                ""
+            ]
+        ]
     },
     "ex-aula2.pdf:3:solution": {
-        marker: "Sistema operativo Qualitativa nominal Número de falhas Quantitativa discreta Tempo de resposta Quantitativa contínua Prioridade do incidente Qualitativa ordinal Número de dispositivos Quantitativa discreta Temperatura do processador Quantitativa contínua Linguagem preferida Qualitativa nominal Espaço ocupado Quantitativa contínua",
-        caption: "Classificação das variáveis", columns: ["Variável", "Classificação"],
-        rows: [["Sistema operativo", "Qualitativa nominal"], ["Número de falhas", "Quantitativa discreta"], ["Tempo de resposta", "Quantitativa contínua"], ["Prioridade do incidente", "Qualitativa ordinal"], ["Número de dispositivos", "Quantitativa discreta"], ["Temperatura do processador", "Quantitativa contínua"], ["Linguagem preferida", "Qualitativa nominal"], ["Espaço ocupado", "Quantitativa contínua"]]
+        "marker": "Sistema operativo Qualitativa nominal Número de falhas Quantitativa discreta Tempo de resposta Quantitativa contínua Prioridade do incidente Qualitativa ordinal Número de dispositivos Quantitativa discreta Temperatura do processador Quantitativa contínua Linguagem preferida Qualitativa nominal Espaço ocupado Quantitativa contínua",
+        "caption": "Classificação das variáveis",
+        "columns": [
+            "Variável",
+            "Classificação"
+        ],
+        "rows": [
+            [
+                "Sistema operativo",
+                "Qualitativa nominal"
+            ],
+            [
+                "Número de falhas",
+                "Quantitativa discreta"
+            ],
+            [
+                "Tempo de resposta",
+                "Quantitativa contínua"
+            ],
+            [
+                "Prioridade do incidente",
+                "Qualitativa ordinal"
+            ],
+            [
+                "Número de dispositivos",
+                "Quantitativa discreta"
+            ],
+            [
+                "Temperatura do processador",
+                "Quantitativa contínua"
+            ],
+            [
+                "Linguagem preferida",
+                "Qualitativa nominal"
+            ],
+            [
+                "Espaço ocupado",
+                "Quantitativa contínua"
+            ]
+        ]
     },
     "ex-aula2.pdf:8:prompt": {
-        marker: "Variável Tipo indicado Escala indicada Número de erros Quantitativa contínua Razão Temperatura em ◦ C Quantitativa contínua Razão Estado do servidor (ativo/inativo) Qualitativa ordinal Nominal Classificação de serviço (1–5) Quantitativa discreta Razão Tempo de resposta Quantitativa contínua Razão",
-        caption: "Classificação apresentada pelo estudante", columns: ["Variável", "Tipo indicado", "Escala indicada"],
-        rows: [["Número de erros", "Quantitativa contínua", "Razão"], ["Temperatura em °C", "Quantitativa contínua", "Razão"], ["Estado do servidor (ativo/inativo)", "Qualitativa ordinal", "Nominal"], ["Classificação de serviço (1–5)", "Quantitativa discreta", "Razão"], ["Tempo de resposta", "Quantitativa contínua", "Razão"]]
+        "marker": "Variável Tipo indicado Escala indicada Número de erros Quantitativa contínua Razão Temperatura em ◦ C Quantitativa contínua Razão Estado do servidor (ativo/inativo) Qualitativa ordinal Nominal Classificação de serviço (1–5) Quantitativa discreta Razão Tempo de resposta Quantitativa contínua Razão",
+        "caption": "Classificação apresentada pelo estudante",
+        "columns": [
+            "Variável",
+            "Tipo indicado",
+            "Escala indicada"
+        ],
+        "rows": [
+            [
+                "Número de erros",
+                "Quantitativa contínua",
+                "Razão"
+            ],
+            [
+                "Temperatura em °C",
+                "Quantitativa contínua",
+                "Razão"
+            ],
+            [
+                "Estado do servidor (ativo/inativo)",
+                "Qualitativa ordinal",
+                "Nominal"
+            ],
+            [
+                "Classificação de serviço (1–5)",
+                "Quantitativa discreta",
+                "Razão"
+            ],
+            [
+                "Tempo de resposta",
+                "Quantitativa contínua",
+                "Razão"
+            ]
+        ]
     },
     "ex-aula3.pdf:1:solution": {
-        marker: "Linguagem F i f i Python 14 0,350 Java 10 0,250 C# 8 0,200 JavaScript 5 0,125 C++ 3 0,075 Total 40 1,000",
-        caption: "Distribuição da linguagem preferida", columns: ["Linguagem", "Fᵢ", "fᵢ"],
-        rows: [["Python", "14", "0,350"], ["Java", "10", "0,250"], ["C#", "8", "0,200"], ["JavaScript", "5", "0,125"], ["C++", "3", "0,075"], ["Total", "40", "1,000"]]
+        "marker": "Linguagem F i f i Python 14 0,350 Java 10 0,250 C# 8 0,200 JavaScript 5 0,125 C++ 3 0,075 Total 40 1,000",
+        "caption": "Distribuição da linguagem preferida",
+        "columns": [
+            "Linguagem",
+            "Fᵢ",
+            "fᵢ"
+        ],
+        "rows": [
+            [
+                "Python",
+                "14",
+                "0,350"
+            ],
+            [
+                "Java",
+                "10",
+                "0,250"
+            ],
+            [
+                "C#",
+                "8",
+                "0,200"
+            ],
+            [
+                "JavaScript",
+                "5",
+                "0,125"
+            ],
+            [
+                "C++",
+                "3",
+                "0,075"
+            ],
+            [
+                "Total",
+                "40",
+                "1,000"
+            ]
+        ]
     },
     "ex-aula3.pdf:2:solution": {
-        marker: "x i F i f i F a f a 0 3 0,15 3 0,15 1 5 0,25 8 0,40 2 7 0,35 15 0,75 3 3 0,15 18 0,90 4 2 0,10 20 1,00 Total 20 1,00",
-        caption: "Distribuição do número de erros", columns: ["xᵢ", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        rows: [["0", "3", "0,15", "3", "0,15"], ["1", "5", "0,25", "8", "0,40"], ["2", "7", "0,35", "15", "0,75"], ["3", "3", "0,15", "18", "0,90"], ["4", "2", "0,10", "20", "1,00"], ["Total", "20", "1,00", "", ""]]
+        "marker": "x i F i f i F a f a 0 3 0,15 3 0,15 1 5 0,25 8 0,40 2 7 0,35 15 0,75 3 3 0,15 18 0,90 4 2 0,10 20 1,00 Total 20 1,00",
+        "caption": "Distribuição do número de erros",
+        "columns": [
+            "xᵢ",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "rows": [
+            [
+                "0",
+                "3",
+                "0,15",
+                "3",
+                "0,15"
+            ],
+            [
+                "1",
+                "5",
+                "0,25",
+                "8",
+                "0,40"
+            ],
+            [
+                "2",
+                "7",
+                "0,35",
+                "15",
+                "0,75"
+            ],
+            [
+                "3",
+                "3",
+                "0,15",
+                "18",
+                "0,90"
+            ],
+            [
+                "4",
+                "2",
+                "0,10",
+                "20",
+                "1,00"
+            ],
+            [
+                "Total",
+                "20",
+                "1,00",
+                "",
+                ""
+            ]
+        ]
     },
     "ex-aula3.pdf:3:prompt": {
-        marker: "Pedidos x i F i f i F a f a 0 5 1 10 2 15 0,60 3 0,24 4 8",
-        caption: "Tabela de frequências a completar", columns: ["Pedidos xᵢ", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        editable: true,
-        rows: [["0", "5", "", "", ""], ["1", "10", "", "", ""], ["2", "15", "", "", "0,60"], ["3", "", "0,24", "", ""], ["4", "8", "", "", ""]]
+        "marker": "Pedidos x i F i f i F a f a 0 5 1 10 2 15 0,60 3 0,24 4 8",
+        "caption": "Tabela de frequências a completar",
+        "columns": [
+            "Pedidos xᵢ",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "editable": true,
+        "rows": [
+            [
+                "0",
+                "5",
+                "",
+                "",
+                ""
+            ],
+            [
+                "1",
+                "10",
+                "",
+                "",
+                ""
+            ],
+            [
+                "2",
+                "15",
+                "",
+                "",
+                "0,60"
+            ],
+            [
+                "3",
+                "",
+                "0,24",
+                "",
+                ""
+            ],
+            [
+                "4",
+                "8",
+                "",
+                "",
+                ""
+            ]
+        ]
     },
     "ex-aula3.pdf:3:solution": {
-        marker: "x i F i f i F a f a 0 5 0,10 5 0,10 1 10 0,20 15 0,30 2 15 0,30 30 0,60 3 12 0,24 42 0,84 4 8 0,16 50 1,00",
-        caption: "Tabela completa de frequências", columns: ["xᵢ", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        rows: [["0", "5", "0,10", "5", "0,10"], ["1", "10", "0,20", "15", "0,30"], ["2", "15", "0,30", "30", "0,60"], ["3", "12", "0,24", "42", "0,84"], ["4", "8", "0,16", "50", "1,00"]]
+        "marker": "x i F i f i F a f a 0 5 0,10 5 0,10 1 10 0,20 15 0,30 2 15 0,30 30 0,60 3 12 0,24 42 0,84 4 8 0,16 50 1,00",
+        "caption": "Tabela completa de frequências",
+        "columns": [
+            "xᵢ",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "rows": [
+            [
+                "0",
+                "5",
+                "0,10",
+                "5",
+                "0,10"
+            ],
+            [
+                "1",
+                "10",
+                "0,20",
+                "15",
+                "0,30"
+            ],
+            [
+                "2",
+                "15",
+                "0,30",
+                "30",
+                "0,60"
+            ],
+            [
+                "3",
+                "12",
+                "0,24",
+                "42",
+                "0,84"
+            ],
+            [
+                "4",
+                "8",
+                "0,16",
+                "50",
+                "1,00"
+            ]
+        ]
     },
     "ex-aula3.pdf:4:prompt": {
-        marker: "x i 0 1 2 3 4 F a 6 15 23 28 30",
-        caption: "Frequências acumuladas fornecidas", columns: ["Frequência", "xᵢ = 0", "xᵢ = 1", "xᵢ = 2", "xᵢ = 3", "xᵢ = 4"],
-        rows: [["Fₐ", "6", "15", "23", "28", "30"]]
+        "marker": "x i 0 1 2 3 4 F a 6 15 23 28 30",
+        "caption": "Frequências acumuladas fornecidas",
+        "columns": [
+            "Frequência",
+            "xᵢ = 0",
+            "xᵢ = 1",
+            "xᵢ = 2",
+            "xᵢ = 3",
+            "xᵢ = 4"
+        ],
+        "rows": [
+            [
+                "Fₐ",
+                "6",
+                "15",
+                "23",
+                "28",
+                "30"
+            ]
+        ]
     },
     "ex-aula3.pdf:4:solution": {
-        marker: "x i F i f i F a f a 0 6 0,200 6 0,200 1 9 0,300 15 0,500 2 8 0,267 23 0,767 3 5 0,167 28 0,933 4 2 0,067 30 1,000",
-        caption: "Distribuição dos incidentes por dia", columns: ["xᵢ", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        rows: [["0", "6", "0,200", "6", "0,200"], ["1", "9", "0,300", "15", "0,500"], ["2", "8", "0,267", "23", "0,767"], ["3", "5", "0,167", "28", "0,933"], ["4", "2", "0,067", "30", "1,000"]]
+        "marker": "x i F i f i F a f a 0 6 0,200 6 0,200 1 9 0,300 15 0,500 2 8 0,267 23 0,767 3 5 0,167 28 0,933 4 2 0,067 30 1,000",
+        "caption": "Distribuição dos incidentes por dia",
+        "columns": [
+            "xᵢ",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "rows": [
+            [
+                "0",
+                "6",
+                "0,200",
+                "6",
+                "0,200"
+            ],
+            [
+                "1",
+                "9",
+                "0,300",
+                "15",
+                "0,500"
+            ],
+            [
+                "2",
+                "8",
+                "0,267",
+                "23",
+                "0,767"
+            ],
+            [
+                "3",
+                "5",
+                "0,167",
+                "28",
+                "0,933"
+            ],
+            [
+                "4",
+                "2",
+                "0,067",
+                "30",
+                "1,000"
+            ]
+        ]
     },
     "ex-aula3.pdf:5:solution": {
-        marker: "Classe Centro F i f i F a f a [40 , 60[ 50 5 0,2083 5 0,2083 [60 , 80[ 70 8 0,3333 13 0,5417 [80 , 100[ 90 6 0,2500 19 0,7917 [100 , 120[ 110 4 0,1667 23 0,9583 [120 , 140[ 130 1 0,0417 24 1,0000",
-        caption: "Tempos de resposta agrupados em classes", columns: ["Classe (ms)", "Centro", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        rows: [["[40, 60[", "50", "5", "0,2083", "5", "0,2083"], ["[60, 80[", "70", "8", "0,3333", "13", "0,5417"], ["[80, 100[", "90", "6", "0,2500", "19", "0,7917"], ["[100, 120[", "110", "4", "0,1667", "23", "0,9583"], ["[120, 140[", "130", "1", "0,0417", "24", "1,0000"]]
+        "marker": "Classe Centro F i f i F a f a [40 , 60[ 50 5 0,2083 5 0,2083 [60 , 80[ 70 8 0,3333 13 0,5417 [80 , 100[ 90 6 0,2500 19 0,7917 [100 , 120[ 110 4 0,1667 23 0,9583 [120 , 140[ 130 1 0,0417 24 1,0000",
+        "caption": "Tempos de resposta agrupados em classes",
+        "columns": [
+            "Classe (ms)",
+            "Centro",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "rows": [
+            [
+                "[40, 60[",
+                "50",
+                "5",
+                "0,2083",
+                "5",
+                "0,2083"
+            ],
+            [
+                "[60, 80[",
+                "70",
+                "8",
+                "0,3333",
+                "13",
+                "0,5417"
+            ],
+            [
+                "[80, 100[",
+                "90",
+                "6",
+                "0,2500",
+                "19",
+                "0,7917"
+            ],
+            [
+                "[100, 120[",
+                "110",
+                "4",
+                "0,1667",
+                "23",
+                "0,9583"
+            ],
+            [
+                "[120, 140[",
+                "130",
+                "1",
+                "0,0417",
+                "24",
+                "1,0000"
+            ]
+        ]
     },
     "ex-aula4.pdf:4:prompt": {
-        marker: "x i 0 1 2 3 4 F i 3 6 7 3 1",
-        caption: "Número de falhas por dia", columns: ["Frequência", "xᵢ = 0", "xᵢ = 1", "xᵢ = 2", "xᵢ = 3", "xᵢ = 4"],
-        rows: [["Fᵢ", "3", "6", "7", "3", "1"]]
+        "marker": "x i 0 1 2 3 4 F i 3 6 7 3 1",
+        "caption": "Número de falhas por dia",
+        "columns": [
+            "Frequência",
+            "xᵢ = 0",
+            "xᵢ = 1",
+            "xᵢ = 2",
+            "xᵢ = 3",
+            "xᵢ = 4"
+        ],
+        "rows": [
+            [
+                "Fᵢ",
+                "3",
+                "6",
+                "7",
+                "3",
+                "1"
+            ]
+        ]
     },
     "ex-aula4.pdf:4:solution": {
-        marker: "Para n=20: fi = 0,15; 0,30; 0,35; 0,15; 0,05. Fa = 3; 9; 16; 19; 20. fa = 0,15; 0,45; 0,80; 0,95; 1.",
-        caption: "Frequências das falhas ao longo de 20 dias", columns: ["xᵢ", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        rows: [["0", "3", "0,15", "3", "0,15"], ["1", "6", "0,30", "9", "0,45"], ["2", "7", "0,35", "16", "0,80"], ["3", "3", "0,15", "19", "0,95"], ["4", "1", "0,05", "20", "1,00"]]
+        "marker": "Para n=20: fi = 0,15; 0,30; 0,35; 0,15; 0,05. Fa = 3; 9; 16; 19; 20. fa = 0,15; 0,45; 0,80; 0,95; 1.",
+        "caption": "Frequências das falhas ao longo de 20 dias",
+        "columns": [
+            "xᵢ",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "rows": [
+            [
+                "0",
+                "3",
+                "0,15",
+                "3",
+                "0,15"
+            ],
+            [
+                "1",
+                "6",
+                "0,30",
+                "9",
+                "0,45"
+            ],
+            [
+                "2",
+                "7",
+                "0,35",
+                "16",
+                "0,80"
+            ],
+            [
+                "3",
+                "3",
+                "0,15",
+                "19",
+                "0,95"
+            ],
+            [
+                "4",
+                "1",
+                "0,05",
+                "20",
+                "1,00"
+            ]
+        ]
     },
     "ex-aula4.pdf:7:prompt": {
-        marker: "Classe [0 , 10[ [10 , 20[ [20 , 30[ [30 , 40[ F i 4 10 8 3",
-        caption: "Tempos de resposta agrupados", columns: ["Frequência", "[0, 10[", "[10, 20[", "[20, 30[", "[30, 40["],
-        rows: [["Fᵢ", "4", "10", "8", "3"]]
+        "marker": "Classe [0 , 10[ [10 , 20[ [20 , 30[ [30 , 40[ F i 4 10 8 3",
+        "caption": "Tempos de resposta agrupados",
+        "columns": [
+            "Frequência",
+            "[0, 10[",
+            "[10, 20[",
+            "[20, 30[",
+            "[30, 40["
+        ],
+        "rows": [
+            [
+                "Fᵢ",
+                "4",
+                "10",
+                "8",
+                "3"
+            ]
+        ]
     },
     "ex-aula4.pdf:10:prompt": {
-        marker: "x i 0 1 2 3 4 5 F i 5 8 9 4 3 1",
-        caption: "Erros por sessão", columns: ["Frequência", "xᵢ = 0", "xᵢ = 1", "xᵢ = 2", "xᵢ = 3", "xᵢ = 4", "xᵢ = 5"],
-        rows: [["Fᵢ", "5", "8", "9", "4", "3", "1"]]
+        "marker": "x i 0 1 2 3 4 5 F i 5 8 9 4 3 1",
+        "caption": "Erros por sessão",
+        "columns": [
+            "Frequência",
+            "xᵢ = 0",
+            "xᵢ = 1",
+            "xᵢ = 2",
+            "xᵢ = 3",
+            "xᵢ = 4",
+            "xᵢ = 5"
+        ],
+        "rows": [
+            [
+                "Fᵢ",
+                "5",
+                "8",
+                "9",
+                "4",
+                "3",
+                "1"
+            ]
+        ]
     },
     "ex-aula4.pdf:10:solution": {
-        marker: "Frequências para x=0,…,5: Fi=(5,8,9,4,3,1), Fa=(5,13,22,26,29,30), fi=(.1667,.2667,.3000,.1333,.1000,.0333), fa=(.1667,.4333,.7333,.8667,.9667,1).",
-        caption: "Distribuição de erros por sessão", columns: ["xᵢ", "Fᵢ", "fᵢ", "Fₐ", "fₐ"],
-        rows: [["0", "5", "0,1667", "5", "0,1667"], ["1", "8", "0,2667", "13", "0,4333"], ["2", "9", "0,3000", "22", "0,7333"], ["3", "4", "0,1333", "26", "0,8667"], ["4", "3", "0,1000", "29", "0,9667"], ["5", "1", "0,0333", "30", "1,0000"]]
+        "marker": "Frequências para x=0,…,5: Fi=(5,8,9,4,3,1), Fa=(5,13,22,26,29,30), fi=(.1667,.2667,.3000,.1333,.1000,.0333), fa=(.1667,.4333,.7333,.8667,.9667,1).",
+        "caption": "Distribuição de erros por sessão",
+        "columns": [
+            "xᵢ",
+            "Fᵢ",
+            "fᵢ",
+            "Fₐ",
+            "fₐ"
+        ],
+        "rows": [
+            [
+                "0",
+                "5",
+                "0,1667",
+                "5",
+                "0,1667"
+            ],
+            [
+                "1",
+                "8",
+                "0,2667",
+                "13",
+                "0,4333"
+            ],
+            [
+                "2",
+                "9",
+                "0,3000",
+                "22",
+                "0,7333"
+            ],
+            [
+                "3",
+                "4",
+                "0,1333",
+                "26",
+                "0,8667"
+            ],
+            [
+                "4",
+                "3",
+                "0,1000",
+                "29",
+                "0,9667"
+            ],
+            [
+                "5",
+                "1",
+                "0,0333",
+                "30",
+                "1,0000"
+            ]
+        ]
     },
     "Miniteste1.pdf:1:prompt": {
-        marker: "Número de erros por módulo Amostra A: 2, 3, 1, 4, 2, 0, 3, 2, 5, 1, 3, 4, 2, 1, 3, 0, 2, 4, 1, 2 Amostra B: 0, 1, 2, 3, 5, 5, 4, 2, 3, 1, 0, 4, 1, 2, 2, 1, 0, 3, 1, 5",
-        caption: "Número de erros por módulo — amostras A e B", className: "sample-table-horizontal",
-        columns: ["Amostra", ...Array.from({ length: 20 }, (_, index) => String(index + 1))],
-        rows: [["Amostra A", "2", "3", "1", "4", "2", "0", "3", "2", "5", "1", "3", "4", "2", "1", "3", "0", "2", "4", "1", "2"], ["Amostra B", "0", "1", "2", "3", "5", "5", "4", "2", "3", "1", "0", "4", "1", "2", "2", "1", "0", "3", "1", "5"]]
+        "marker": "Número de erros por módulo Amostra A: 2, 3, 1, 4, 2, 0, 3, 2, 5, 1, 3, 4, 2, 1, 3, 0, 2, 4, 1, 2 Amostra B: 0, 1, 2, 3, 5, 5, 4, 2, 3, 1, 0, 4, 1, 2, 2, 1, 0, 3, 1, 5",
+        "caption": "Número de erros por módulo — amostras A e B",
+        "className": "sample-table-horizontal",
+        "columns": [
+            "Amostra",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+        ],
+        "rows": [
+            [
+                "Amostra A",
+                "2",
+                "3",
+                "1",
+                "4",
+                "2",
+                "0",
+                "3",
+                "2",
+                "5",
+                "1",
+                "3",
+                "4",
+                "2",
+                "1",
+                "3",
+                "0",
+                "2",
+                "4",
+                "1",
+                "2"
+            ],
+            [
+                "Amostra B",
+                "0",
+                "1",
+                "2",
+                "3",
+                "5",
+                "5",
+                "4",
+                "2",
+                "3",
+                "1",
+                "0",
+                "4",
+                "1",
+                "2",
+                "2",
+                "1",
+                "0",
+                "3",
+                "1",
+                "5"
+            ]
+        ]
     },
     "Miniteste1.pdf:1:solution": {
-        marker: "Tabela (x: FiA, fiA, FaA, faA | FiB, fiB, FaB, fab): 0: 2,.10,2,.10 | 3,.15,3,.15; 1: 4,.20,6,.30 | 5,.25,8,.40; 2: 6,.30,12,.60 | 4,.20,12,.60; 3: 4,.20,16,.80 | 3,.15,15,.75; 4: 3,.15,19,.95 | 2,.10,17,.85; 5: 1,.05,20,1 | 3,.15,20,1.",
-        caption: "Distribuições de frequências das duas amostras", columns: ["x", "Fᵢ A", "fᵢ A", "Fₐ A", "fₐ A", "Fᵢ B", "fᵢ B", "Fₐ B", "fₐ B"],
-        rows: [["0", "2", "0,10", "2", "0,10", "3", "0,15", "3", "0,15"], ["1", "4", "0,20", "6", "0,30", "5", "0,25", "8", "0,40"], ["2", "6", "0,30", "12", "0,60", "4", "0,20", "12", "0,60"], ["3", "4", "0,20", "16", "0,80", "3", "0,15", "15", "0,75"], ["4", "3", "0,15", "19", "0,95", "2", "0,10", "17", "0,85"], ["5", "1", "0,05", "20", "1,00", "3", "0,15", "20", "1,00"]]
+        "marker": "Tabela (x: FiA, fiA, FaA, faA | FiB, fiB, FaB, fab): 0: 2,.10,2,.10 | 3,.15,3,.15; 1: 4,.20,6,.30 | 5,.25,8,.40; 2: 6,.30,12,.60 | 4,.20,12,.60; 3: 4,.20,16,.80 | 3,.15,15,.75; 4: 3,.15,19,.95 | 2,.10,17,.85; 5: 1,.05,20,1 | 3,.15,20,1.",
+        "caption": "Distribuições de frequências das duas amostras",
+        "columns": [
+            "x",
+            "Fᵢ A",
+            "fᵢ A",
+            "Fₐ A",
+            "fₐ A",
+            "Fᵢ B",
+            "fᵢ B",
+            "Fₐ B",
+            "fₐ B"
+        ],
+        "rows": [
+            [
+                "0",
+                "2",
+                "0,10",
+                "2",
+                "0,10",
+                "3",
+                "0,15",
+                "3",
+                "0,15"
+            ],
+            [
+                "1",
+                "4",
+                "0,20",
+                "6",
+                "0,30",
+                "5",
+                "0,25",
+                "8",
+                "0,40"
+            ],
+            [
+                "2",
+                "6",
+                "0,30",
+                "12",
+                "0,60",
+                "4",
+                "0,20",
+                "12",
+                "0,60"
+            ],
+            [
+                "3",
+                "4",
+                "0,20",
+                "16",
+                "0,80",
+                "3",
+                "0,15",
+                "15",
+                "0,75"
+            ],
+            [
+                "4",
+                "3",
+                "0,15",
+                "19",
+                "0,95",
+                "2",
+                "0,10",
+                "17",
+                "0,85"
+            ],
+            [
+                "5",
+                "1",
+                "0,05",
+                "20",
+                "1,00",
+                "3",
+                "0,15",
+                "20",
+                "1,00"
+            ]
+        ]
+    },
+    "Miniteste2.pdf:1:prompt": {
+        "marker": "__T1__",
+        "caption": "Probabilidades dadas no enunciado",
+        "columns": [
+            "Evento",
+            "Probabilidade"
+        ],
+        "rows": [
+            [
+                "P(A)",
+                "0,60"
+            ],
+            [
+                "P(B)",
+                "0,50"
+            ],
+            [
+                "P(C)",
+                "0,40"
+            ],
+            [
+                "P(A∩B)",
+                "0,30"
+            ],
+            [
+                "P(A∩C)",
+                "0,25"
+            ],
+            [
+                "P(B∩C)",
+                "0,20"
+            ],
+            [
+                "P(A∩B∩C)",
+                "0,15"
+            ]
+        ]
+    },
+    "Miniteste2.pdf:1:solution": {
+        "marker": "__S1__",
+        "caption": "Regiões disjuntas do diagrama de Venn",
+        "columns": [
+            "Região",
+            "Probabilidade"
+        ],
+        "rows": [
+            [
+                "Apenas A",
+                "0,20"
+            ],
+            [
+                "Apenas B",
+                "0,15"
+            ],
+            [
+                "Apenas C",
+                "0,10"
+            ],
+            [
+                "A∩B sem C",
+                "0,15"
+            ],
+            [
+                "A∩C sem B",
+                "0,10"
+            ],
+            [
+                "B∩C sem A",
+                "0,05"
+            ],
+            [
+                "A∩B∩C",
+                "0,15"
+            ],
+            [
+                "Nenhum",
+                "0,10"
+            ],
+            [
+                "Total",
+                "1,00"
+            ]
+        ]
+    },
+    "Miniteste3.pdf:1:prompt": {
+        "marker": "__T1__",
+        "caption": "Distribuição pedida de X",
+        "columns": [
+            "x",
+            "f_X(x)"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,20"
+            ],
+            [
+                "1",
+                "k"
+            ],
+            [
+                "2",
+                "0,30"
+            ],
+            [
+                "3",
+                "0,15"
+            ],
+            [
+                "4",
+                "0,05"
+            ]
+        ]
+    },
+    "Miniteste3.pdf:1:solution": {
+        "marker": "__S1__",
+        "caption": "Distribuição e função de distribuição",
+        "columns": [
+            "x",
+            "f_X(x)",
+            "F_X(x)"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,20",
+                "0,20"
+            ],
+            [
+                "1",
+                "0,30",
+                "0,50"
+            ],
+            [
+                "2",
+                "0,30",
+                "0,80"
+            ],
+            [
+                "3",
+                "0,15",
+                "0,95"
+            ],
+            [
+                "4",
+                "0,05",
+                "1,00"
+            ]
+        ]
+    },
+    "variaveis.pdf:1:prompt": {
+        "marker": "__T1__",
+        "caption": "Distribuição pedida de X",
+        "columns": [
+            "x",
+            "P(X=x)"
+        ],
+        "rows": [
+            [
+                "0",
+                "a"
+            ],
+            [
+                "1",
+                "2a"
+            ],
+            [
+                "2",
+                "b"
+            ],
+            [
+                "3",
+                "b"
+            ],
+            [
+                "4",
+                "2c"
+            ],
+            [
+                "5",
+                "c"
+            ]
+        ]
+    },
+    "variaveis.pdf:1:solution": {
+        "marker": "__S1__",
+        "caption": "Distribuição resolvida",
+        "columns": [
+            "x",
+            "P(X=x)",
+            "F_X(x)"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,10",
+                "0,10"
+            ],
+            [
+                "1",
+                "0,20",
+                "0,30"
+            ],
+            [
+                "2",
+                "0,17",
+                "0,47"
+            ],
+            [
+                "3",
+                "0,17",
+                "0,64"
+            ],
+            [
+                "4",
+                "0,24",
+                "0,88"
+            ],
+            [
+                "5",
+                "0,12",
+                "1,00"
+            ]
+        ]
+    },
+    "variaveis.pdf:2:prompt": {
+        "marker": "__T2__",
+        "caption": "Distribuição pedida de X",
+        "columns": [
+            "x",
+            "P(X=x)"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,06"
+            ],
+            [
+                "1",
+                "k"
+            ],
+            [
+                "2",
+                "0,32"
+            ],
+            [
+                "3",
+                "0,18"
+            ],
+            [
+                "4",
+                "0,08"
+            ],
+            [
+                "5",
+                "0,04"
+            ],
+            [
+                "6",
+                "0,02"
+            ]
+        ]
+    },
+    "variaveis.pdf:2:solution": {
+        "marker": "__S2__",
+        "caption": "Distribuição resolvida",
+        "columns": [
+            "x",
+            "P(X=x)",
+            "F_X(x)"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,06",
+                "0,06"
+            ],
+            [
+                "1",
+                "0,30",
+                "0,36"
+            ],
+            [
+                "2",
+                "0,32",
+                "0,68"
+            ],
+            [
+                "3",
+                "0,18",
+                "0,86"
+            ],
+            [
+                "4",
+                "0,08",
+                "0,94"
+            ],
+            [
+                "5",
+                "0,04",
+                "0,98"
+            ],
+            [
+                "6",
+                "0,02",
+                "1,00"
+            ]
+        ]
+    },
+    "variaveis.pdf:9:prompt": {
+        "marker": "__T3__",
+        "caption": "Distribuição conjunta de X e Y",
+        "columns": [
+            "Y \\ X",
+            "0",
+            "1",
+            "2"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,12",
+                "0,14",
+                "0,08"
+            ],
+            [
+                "1",
+                "0,10",
+                "0,20",
+                "0,12"
+            ],
+            [
+                "2",
+                "0,06",
+                "0,10",
+                "0,08"
+            ]
+        ]
+    },
+    "variaveis.pdf:9:solution": {
+        "marker": "__S3__",
+        "caption": "Marginais",
+        "columns": [
+            "Variável",
+            "Valor",
+            "Probabilidade"
+        ],
+        "rows": [
+            [
+                "X",
+                "0",
+                "0,28"
+            ],
+            [
+                "X",
+                "1",
+                "0,44"
+            ],
+            [
+                "X",
+                "2",
+                "0,28"
+            ],
+            [
+                "Y",
+                "0",
+                "0,34"
+            ],
+            [
+                "Y",
+                "1",
+                "0,42"
+            ],
+            [
+                "Y",
+                "2",
+                "0,24"
+            ]
+        ]
+    },
+    "variaveis.pdf:11:prompt": {
+        "marker": "__T4__",
+        "caption": "Distribuição conjunta de X e Y",
+        "columns": [
+            "Y \\ X",
+            "0",
+            "1",
+            "2"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,15",
+                "0,20",
+                "0,10"
+            ],
+            [
+                "1",
+                "0,10",
+                "0,15",
+                "0,10"
+            ],
+            [
+                "2",
+                "0,05",
+                "0,05",
+                "0,10"
+            ]
+        ]
+    },
+    "variaveis.pdf:11:solution": {
+        "marker": "__S4__",
+        "caption": "Marginais",
+        "columns": [
+            "Variável",
+            "Valor",
+            "Probabilidade"
+        ],
+        "rows": [
+            [
+                "X",
+                "0",
+                "0,30"
+            ],
+            [
+                "X",
+                "1",
+                "0,40"
+            ],
+            [
+                "X",
+                "2",
+                "0,30"
+            ],
+            [
+                "Y",
+                "0",
+                "0,45"
+            ],
+            [
+                "Y",
+                "1",
+                "0,35"
+            ],
+            [
+                "Y",
+                "2",
+                "0,20"
+            ]
+        ]
+    },
+    "variaveis.pdf:13:prompt": {
+        "marker": "__T5__",
+        "caption": "Distribuição conjunta de X e Y",
+        "columns": [
+            "Y \\ X",
+            "0",
+            "1"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,20",
+                "0,30"
+            ],
+            [
+                "1",
+                "0,10",
+                "0,40"
+            ]
+        ]
+    },
+    "variaveis.pdf:13:solution": {
+        "marker": "__S5__",
+        "caption": "Valores da função de distribuição conjunta",
+        "columns": [
+            "(x,y)",
+            "F_{X,Y}(x,y)"
+        ],
+        "rows": [
+            [
+                "(0,0)",
+                "0,20"
+            ],
+            [
+                "(0,1)",
+                "0,30"
+            ],
+            [
+                "(1,0)",
+                "0,50"
+            ],
+            [
+                "(1,1)",
+                "1,00"
+            ]
+        ]
+    },
+    "variaveis.pdf:14:prompt": {
+        "marker": "__T6__",
+        "caption": "Distribuição conjunta de X e Y",
+        "columns": [
+            "Y \\ X",
+            "0",
+            "1",
+            "2"
+        ],
+        "rows": [
+            [
+                "0",
+                "0,10",
+                "0,12",
+                "0,18"
+            ],
+            [
+                "1",
+                "0,08",
+                "0,16",
+                "0,12"
+            ],
+            [
+                "2",
+                "0,04",
+                "0,10",
+                "0,10"
+            ]
+        ]
+    },
+    "variaveis.pdf:14:solution": {
+        "marker": "__S6__",
+        "caption": "Marginais",
+        "columns": [
+            "Variável",
+            "Valor",
+            "Probabilidade"
+        ],
+        "rows": [
+            [
+                "X",
+                "0",
+                "0,22"
+            ],
+            [
+                "X",
+                "1",
+                "0,38"
+            ],
+            [
+                "X",
+                "2",
+                "0,40"
+            ],
+            [
+                "Y",
+                "0",
+                "0,40"
+            ],
+            [
+                "Y",
+                "1",
+                "0,36"
+            ],
+            [
+                "Y",
+                "2",
+                "0,24"
+            ]
+        ]
     }
 };
 
